@@ -40,3 +40,5 @@ The local terminal suite includes attempted reads/writes outside the fixture, ne
 | Windows | 9 | 0 | 1 | Passed; zero reported vulnerabilities | Pending |
 
 The skipped test is the macOS-only contained terminal. The source archive was 56 files on all three platforms. The final local ad-hoc-signed macOS bundle additionally passed WebKit UI smoke; the full browser workflow passed in Chrome. The final Gitleaks scan covered all six reachable implementation-history commits and found no leaks. The internal development handoff and generated local state are absent from public Git tracking and source packages. No release tag, marketplace approval or production deployment is claimed.
+
+The evidence-only checkpoint [9b3be7d](https://github.com/benjaminw1949/OR/commit/9b3be7dce23f3d601c408a01713cbaec7402b445) passed its [complete hosted matrix](https://github.com/benjaminw1949/OR/actions/runs/50215356827). The runners warned about the deprecated Node 20 runtime of the v4 GitHub Actions. The workflow was updated to immutable official checkout v7.0.1 and setup-node v7.2.0 revisions, both using Node 24 internally. The tested OR runtime continues to be Node 22.
