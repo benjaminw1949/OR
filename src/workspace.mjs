@@ -36,35 +36,51 @@ export class Workspace {
     return current;
   }
 
-  read(name) {
+  readBuffer(name, limit = MAX_FILE) {
     const target = this.resolve(name);
     const fd = fs.openSync(target, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0) | (fs.constants.O_NONBLOCK ?? 0));
     try {
       const stat = fs.fstatSync(fd);
-      if (!stat.isFile() || stat.nlink !== 1 || stat.size > MAX_FILE) throw new Error('Regular files up to 1 MiB supported');
-      const bytes = Buffer.alloc(MAX_FILE + 1);
-      const length = fs.readSync(fd, bytes, 0, bytes.length, 0);
-      if (length > MAX_FILE || bytes.subarray(0, length).includes(0)) throw new Error('Text files up to 1 MiB supported');
-      return new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, length));
+      if (!stat.isFile() || stat.nlink !== 1 || stat.size > limit) throw new Error('Regular file size limit exceeded');
+      const bytes = Buffer.alloc(Math.min(limit + 1, stat.size + 1));
+      let length = 0;
+      while (length < bytes.length) {
+        const read = fs.readSync(fd, bytes, length, bytes.length - length, length);
+        if (!read) break;
+        length += read;
+      }
+      if (length > stat.size) throw new Error('File changed during read');
+      return bytes.subarray(0, length);
     } finally { fs.closeSync(fd); }
   }
 
-  write(name, content, replace = false) {
-    if (Buffer.byteLength(content) > MAX_FILE) throw new Error('File exceeds 1 MiB');
+  read(name) {
+    const bytes = this.readBuffer(name);
+    if (bytes.includes(0)) throw new Error('Text file required');
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  }
+
+  write(name, content, replace = false, limit = MAX_FILE) {
+    if (Buffer.byteLength(content) > limit) throw new Error('File exceeds 1 MiB');
     const target = this.resolve(name, true);
     if (target === this.root) throw new Error('Choose a file');
     this.resolve(path.posix.dirname(name));
-    if (!replace) {
-      fs.writeFileSync(target, content, { flag: 'wx', mode: 0o600 });
-      return;
+    let mode = 0o600;
+    if (replace) {
+      const stat = fs.statSync(this.resolve(name));
+      if (!stat.isFile()) throw new Error('Choose a regular file');
+      mode = stat.mode & 0o777;
     }
-    const mode = fs.statSync(this.resolve(name)).mode & 0o777;
     const temporary = path.join(path.dirname(target), `.or-${randomUUID()}`);
+    let created = false;
     try {
-      fs.writeFileSync(temporary, content, { flag: 'wx', mode });
-      fs.renameSync(temporary, target);
+      const fd = fs.openSync(temporary, 'wx', mode);
+      created = true;
+      try { fs.writeFileSync(fd, content); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+      if (replace) fs.renameSync(temporary, target);
+      else fs.linkSync(temporary, target);
     } finally {
-      if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
+      if (created && fs.existsSync(temporary)) fs.unlinkSync(temporary);
     }
   }
 

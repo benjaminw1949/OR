@@ -32,3 +32,5 @@ The device management page issues a device-scoped client token and MCP endpoint.
 ## Tests
 
 `npm test` runs SDK-based stdio, terminal and loopback remote tests. The terminal test on macOS needs a process environment that allows the operating system's `sandbox-exec` to apply its own deny-by-default profile. See the status document for observed results and limitations.
+
+Supported document operations include DOCX text creation and exact XML editing, XLSX JSON-array creation and cell-range editing (`edit_spreadsheet`), and plain-text PDF creation and extraction. Documents are size-bounded and processed in isolated scratch copies via worker threads. See the status page for remaining format gaps.

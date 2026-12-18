@@ -4,6 +4,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { Workspace } from './workspace.mjs';
 import { Terminal } from './terminal.mjs';
 import { Audit } from './audit.mjs';
+import { Documents, isDocument } from './documents.mjs';
 
 const file = z.string().min(1).max(1024);
 const text = z.string().max(1024 * 1024);
@@ -12,10 +13,12 @@ const id = z.string().uuid();
 const define = (description, input, access) => ({ description, input: z.object(input).strict(), access });
 export const definitions = {
   get_config: define('Show permission boundaries for this workspace.', {}, 'read'),
-  read_file: define('Read UTF-8 text with optional line slicing.', { path: file, offset: z.number().int().min(0).default(0), length: count.default(200) }, 'read'),
+  read_file: define('Read text, DOCX, XLSX or PDF with optional line, row or page slicing.', { path: file, offset: z.number().int().min(0).default(0), length: count.default(200), sheet: z.union([z.string().max(80), z.number().int().min(0)]).optional(), range: z.string().max(120).optional() }, 'read'),
   read_multiple_files: define('Read up to eight UTF-8 files.', { paths: z.array(file).min(1).max(8) }, 'read'),
   write_file: define('Create a file or explicitly replace an existing file.', { path: file, content: text, overwrite: z.boolean().default(false) }, 'write'),
   edit_block: define('Replace an exact block, preserving line endings and checking the occurrence count.', { path: file, oldText: text.min(1), newText: text, expectedOccurrences: count.default(1) }, 'write'),
+  write_pdf: define('Create a plain-text PDF with automatic pagination.', { path: file.refine(value => value.toLowerCase().endsWith('.pdf')), content: text, overwrite: z.boolean().default(false) }, 'write'),
+  edit_spreadsheet: define('Update a bounded XLSX sheet or cell range.', { path: file.refine(value => value.toLowerCase().endsWith('.xlsx')), range: z.string().min(1).max(120), content: z.array(z.array(z.union([z.string().max(8192), z.number().finite(), z.boolean(), z.null()])).max(200)).min(1).max(200) }, 'write'),
   create_directory: define('Create a directory within the workspace.', { path: file }, 'write'),
   list_directory: define('List directory entries inside the workspace.', { path: file.default('.'), depth: z.number().int().min(1).max(8).default(1) }, 'read'),
   move_file: define('Move a workspace entry to a new destination.', { source: file, destination: file }, 'write'),
@@ -42,18 +45,29 @@ export function failure(message) {
   return { isError: true, content: [{ type: 'text', text: message }] };
 }
 
-export function createCore({ root, allowWrite = false, allowTerminal = false }) {
+export function createCore({ root, allowWrite = false, allowTerminal = false, scratchDirectory }) {
   const workspace = new Workspace(root);
   const terminal = new Terminal(workspace, allowTerminal);
+  const documents = new Documents(workspace, scratchDirectory);
   const audit = new Audit();
   const searches = new Map();
   const allowed = access => access === 'read' || (access === 'write' && allowWrite) || (access === 'terminal' && terminal.enabled);
   const handlers = {
     get_config: () => ({ scope: 'one workspace', write: allowWrite, terminal: terminal.enabled, maxFileBytes: 1048576 }),
-    read_file: ({ path, offset, length }) => ({ path, text: workspace.read(path).split('\n').slice(offset, offset + length).join('\n') }),
+    read_file: ({ path, offset, length, sheet, range }) => isDocument(path)
+      ? documents.perform(path, 'read', { offset, length, sheet, range })
+      : ({ path, text: workspace.read(path).split('\n').slice(offset, offset + length).join('\n') }),
     read_multiple_files: ({ paths }) => paths.map(path => ({ path, text: workspace.read(path).slice(0, 65536) })),
-    write_file: ({ path, content, overwrite }) => { workspace.write(path, content, overwrite); return { written: true }; },
-    edit_block: ({ path, oldText, newText, expectedOccurrences }) => workspace.edit(path, oldText, newText, expectedOccurrences),
+    write_file: ({ path, content, overwrite }) => {
+      if (isDocument(path)) return documents.perform(path, 'write', { content, overwrite });
+      workspace.write(path, content, overwrite);
+      return { written: true };
+    },
+    write_pdf: ({ path, content, overwrite }) => documents.perform(path, 'write', { content, overwrite }),
+    edit_spreadsheet: ({ path, range, content }) => documents.perform(path, 'edit', { range, content }),
+    edit_block: ({ path, oldText, newText, expectedOccurrences }) => isDocument(path)
+      ? documents.perform(path, 'edit', { oldText, newText, expectedOccurrences })
+      : workspace.edit(path, oldText, newText, expectedOccurrences),
     create_directory: ({ path }) => { workspace.mkdir(path); return { created: true }; },
     list_directory: ({ path, depth }) => workspace.list(path, depth),
     move_file: ({ source, destination }) => { workspace.move(source, destination); return { moved: true }; },

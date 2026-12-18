@@ -9,3 +9,9 @@
 - Runtime dependency audit reported zero vulnerabilities after upgrading Zod. Native Windows/Linux, public HTTPS deployment, OAuth, document parity, durable identity and audit storage, and independent review remain acceptance gates.
 
 The current work is a development build. No release tag or production deployment has been made.
+
+## Document slice
+
+- Verified DOCX create/read/exact XML edit, XLSX create/read/range edit and plain-text PDF create/extract in isolated fixtures. Invalid archives and out-of-scope writes are denied. Legacy XLS/XLSM, PDF page manipulation, full Markdown/HTML PDF layout and Office-aware content search remain open.
+- `npm audit --omit=dev` detected vulnerabilities during document dependency integration. Patched dependency overrides were applied and the subsequent audit reported zero vulnerabilities.
+- Full macOS suite after the document slice: 5 tests, 5 passed, 0 failed, 0 skipped. No release tag.

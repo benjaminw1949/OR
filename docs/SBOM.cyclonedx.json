@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:9ccd9970-d627-43da-b88b-2a4a0b55e031",
+  "serialNumber": "urn:uuid:0d80e126-4b5e-411b-b714-4268ce6f6500",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-18T02:21:15.522Z",
+    "timestamp": "2026-12-18T02:28:05.916Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -42,6 +42,90 @@
     }
   },
   "components": [
+    {
+      "bom-ref": "@fast-csv/format@4.3.5",
+      "type": "library",
+      "name": "@fast-csv/format",
+      "version": "4.3.5",
+      "scope": "required",
+      "author": "doug-martin <doug@dougamartin.com>",
+      "description": "fast-csv formatting module",
+      "purl": "pkg:npm/%40fast-csv/format@4.3.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@fast-csv/format/-/format-4.3.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/C2FO/fast-csv.git"
+        },
+        {
+          "type": "website",
+          "url": "http://c2fo.github.com/fast-csv/packages/format"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/C2FO/fast-csv/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f22467e9017723c024efc94d01af86765e4c24904ce6f4478af16d31151620d75ebcda34d0aece5f14b63ec85ac0b2937a357089e2253e62b96252eeeb0e2ef0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@fast-csv/parse@4.3.6",
+      "type": "library",
+      "name": "@fast-csv/parse",
+      "version": "4.3.6",
+      "scope": "required",
+      "author": "doug-martin <doug@dougamartin.com>",
+      "description": "fast-csv parsing package",
+      "purl": "pkg:npm/%40fast-csv/parse@4.3.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@fast-csv/parse/-/parse-4.3.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/C2FO/fast-csv.git"
+        },
+        {
+          "type": "website",
+          "url": "http://c2fo.github.com/fast-csv/packages/parse"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/C2FO/fast-csv/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b91b0b624b2aa5b0e659a4a6cef25cb80a5211edfcfba35064152cb80c8c64aa87c47d20d7070982c294bcddd60bcb5ec1aa858c130c1ab907982f93ee4f0bbc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
     {
       "bom-ref": "@hono/node-server@2.1.13",
       "type": "library",
@@ -81,6 +165,39 @@
       ]
     },
     {
+      "bom-ref": "@isaacs/nonrecursive-glob-match@1.1.8",
+      "type": "library",
+      "name": "@isaacs/nonrecursive-glob-match",
+      "version": "1.1.8",
+      "scope": "required",
+      "description": "a single-path-portion glob matcher not subject to recursive backtracking ReDoS",
+      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.8",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.8.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/isaacs/nonrecursive-glob-match.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b26dda5977ec59157c43c10dd5001a6f13eb2a81cf92a6979a3b42c8c4104dc1c250cc0795d760f4124b274742855c9067dc84828ee8fa14f94ab3fe411d3a6a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "@modelcontextprotocol/sdk@1.32.2",
       "type": "library",
       "name": "@modelcontextprotocol/sdk",
@@ -108,6 +225,111 @@
         {
           "alg": "SHA-512",
           "content": "496b15b47ff4bd42d2412b6867ac711f62b4f4b8bc7d7613302eb865ea2009da59dd74a2d5e08f381c95d4ea6e271b88dce7261e1a2c0d66328a2d3bb693ec2f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@pdf-lib/standard-fonts@1.0.0",
+      "type": "library",
+      "name": "@pdf-lib/standard-fonts",
+      "version": "1.0.0",
+      "scope": "required",
+      "author": "Andrew Dillon <andrew.dillon.j@gmail.com>",
+      "description": "Metrics for the Standard 14 PDF fonts and their encodings",
+      "purl": "pkg:npm/%40pdf-lib/standard-fonts@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@pdf-lib/standard-fonts/-/standard-fonts-1.0.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/Hopding/standard-fonts"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "854df404af4850dfecbb4327f5576554ab16052e86ca155faa3c25d458d93784f13fa702c348cfdb0ed5dc77f9b97eccd00649d7abdecbdc84d27cbb49ae7d64"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@pdf-lib/upng@1.0.1",
+      "type": "library",
+      "name": "@pdf-lib/upng",
+      "version": "1.0.1",
+      "scope": "required",
+      "author": "photopea (https://github.com/photopea)",
+      "description": "Small, fast and advanced PNG / APNG encoder and decoder",
+      "purl": "pkg:npm/%40pdf-lib/upng@1.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@pdf-lib/upng/-/upng-1.0.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Hopding/upng"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7502b6154310b68c153f4d26b4892cae56617455d064f0beb5a8a1d6ae02bcf679bea77147f2ca05a160d2801fcddd469476575d23dd41fcd09edf95886bc421"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/node@14.18.63",
+      "type": "library",
+      "name": "@types/node",
+      "version": "14.18.63",
+      "scope": "required",
+      "description": "TypeScript definitions for Node.js",
+      "purl": "pkg:npm/%40types/node@14.18.63",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/node/-/node-14.18.63.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7c0b427efe23260f84c6d5e1bc2902a94299fb8a24fc9424d35a832a12f90430e84b7031297855e7f300554672427484776193f767e4819974a73d10d00cdc21"
         }
       ],
       "licenses": [
@@ -224,6 +446,441 @@
       ]
     },
     {
+      "bom-ref": "archiver@5.3.2",
+      "type": "library",
+      "name": "archiver",
+      "version": "5.3.2",
+      "scope": "required",
+      "author": "Chris Talkington",
+      "description": "a streaming interface for archive generation",
+      "purl": "pkg:npm/archiver@5.3.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/archiver/-/archiver-5.3.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/archiverjs/node-archiver.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/archiverjs/node-archiver"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/archiverjs/node-archiver/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fb6e67c72cb39c05c5ecd79fdf2d046c17aa98666078dfc1c475f6f51b37f5d8c07da15a96643cf5213a096c83087cc62f4cadff2701b4d3a61935b417219637"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "archiver-utils@2.1.0",
+      "type": "library",
+      "name": "archiver-utils",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Chris Talkington",
+      "description": "utility functions for archiver",
+      "purl": "pkg:npm/archiver-utils@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/archiver-utils/-/archiver-utils-2.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/archiverjs/archiver-utils.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/archiverjs/archiver-utils#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/archiverjs/archiver-utils/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6c42ffc946ff7cd362353b94cfdefd674620e4bf8bccbc46273f31efd958991e787e64c86faa1bfe13508244272140d62058d9550c25f57b37e7a23a0403077f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "isarray@1.0.0",
+      "type": "library",
+      "name": "isarray",
+      "version": "1.0.0",
+      "scope": "required",
+      "author": "Julian Gruber",
+      "description": "Array#isArray for older browsers",
+      "purl": "pkg:npm/isarray@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/juliangruber/isarray.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/juliangruber/isarray"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "54b82121634ce842d0ce8ef3c26720d0d99357258a623bc878cf37ca3a74c110d39949eb33aefc7d06dc281a3a9f6089105d2cce81bfff2b60f932a56bcf402d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "readable-stream@2.3.8",
+      "type": "library",
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "scope": "required",
+      "description": "Streams3, a user-land copy of the stream library from Node.js",
+      "purl": "pkg:npm/readable-stream@2.3.8",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/nodejs/readable-stream"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f29d00524e173838087b04a2d25f04a63b3e1159d688aecda03204194d07844efe67263c0f520c63ba1dbb9951ac55c683bd4bd79286f10acf9ae9b8e514ed74"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "safe-buffer@5.1.2",
+      "type": "library",
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "scope": "required",
+      "author": "Feross Aboukhadijeh",
+      "description": "Safer Node.js Buffer API",
+      "purl": "pkg:npm/safe-buffer@5.1.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/feross/safe-buffer.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/feross/safe-buffer"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/feross/safe-buffer/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "19dd94641243917958ec66c9c5fb04f3f9ef2a45045351b7f1cd6c88de903fa6bd3d3f4c98707c1a7a6c71298c252a05f0b388aedf2e77fc0fb688f2b381bafa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "string_decoder@1.1.1",
+      "type": "library",
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "scope": "required",
+      "description": "The string_decoder module from Node core",
+      "purl": "pkg:npm/string_decoder@1.1.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/nodejs/string_decoder.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/nodejs/string_decoder"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9ff4a19ef0e2e851db6d57ef8aba3e5a88e2173bfeb3c30f30705ccd578f7d4a4324bc282d3d21b759786300426e2f29240bde104767907c8fc933ff9b345fc2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "async@3.2.6",
+      "type": "library",
+      "name": "async",
+      "version": "3.2.6",
+      "scope": "required",
+      "author": "Caolan McMahon",
+      "description": "Higher-order functions and common patterns for asynchronous code",
+      "purl": "pkg:npm/async@3.2.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/async/-/async-3.2.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/caolan/async.git"
+        },
+        {
+          "type": "website",
+          "url": "https://caolan.github.io/async/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/caolan/async/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "86d0940e5c72c822cc81a337c578340b42d6db1a9fb90ea9d39a42108b17bb243e6b592860a4ee04ccd13709b26df2e0bc90cc774af52d39f8f84d138ba0b600"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "balanced-match@1.0.2",
+      "type": "library",
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "scope": "required",
+      "author": "Julian Gruber",
+      "description": "Match balanced character pairs, like \"{\" and \"}\"",
+      "purl": "pkg:npm/balanced-match@1.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/juliangruber/balanced-match.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/juliangruber/balanced-match"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "base64-js@1.5.1",
+      "type": "library",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "scope": "required",
+      "author": "T. Jameson Little <t.jameson.little@gmail.com>",
+      "description": "Base64 encoding/decoding in pure JS",
+      "purl": "pkg:npm/base64-js@1.5.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/beatgammit/base64-js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/beatgammit/base64-js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/beatgammit/base64-js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "00aa5a6251e7f2de1255b3870b2f9be7e28a82f478bebb03f2f6efadb890269b3b7ca0d3923903af2ea38b4ad42630b49336cd78f2f0cf1abc8b2a68e35a9e58"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bl@4.1.0",
+      "type": "library",
+      "name": "bl",
+      "version": "4.1.0",
+      "scope": "required",
+      "description": "Buffer List: collect buffers and access with a standard readable Buffer interface, streamable too!",
+      "purl": "pkg:npm/bl@4.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bl/-/bl-4.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/rvagg/bl.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/rvagg/bl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d56d3b70cf604ba0dc2e97ab65f1528fe6d62ed68f1923875a13e21b35e6bd525b44b746f36b07fca9fc12d5b556a595039e0029fda1e64e416e721bc05de1eb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bluebird@3.7.2",
+      "type": "library",
+      "name": "bluebird",
+      "version": "3.7.2",
+      "scope": "required",
+      "author": "Petka Antonov",
+      "description": "Full featured Promises/A+ implementation with exceptionally good performance",
+      "purl": "pkg:npm/bluebird@3.7.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bluebird/-/bluebird-3.7.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/petkaantonov/bluebird.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/petkaantonov/bluebird"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/petkaantonov/bluebird/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5e9363e860d0cdd7d6fabd969e7ef189201ded33378f39311970464ed58ab925efd71515f9acf1026f2375664dd3a413424fb63765c1f6344392f6e6426711b6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "body-parser@2.4.0",
       "type": "library",
       "name": "body-parser",
@@ -272,6 +929,152 @@
         {
           "alg": "SHA-512",
           "content": "9a3ed43d71348daa9a3acba435945411f122d8070bec2fefc26c1c1d5d0ef7b78ed44d69c4166eca3959af1e6c79368d060d54ebea37e70a5adf941f71cfbb6a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "brace-expansion@5.1.6",
+      "type": "library",
+      "name": "brace-expansion",
+      "version": "5.1.6",
+      "scope": "required",
+      "description": "Brace expansion as known from sh/bash",
+      "purl": "pkg:npm/brace-expansion@5.1.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/juliangruber/brace-expansion.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e6510543e974c9cc329d191cedff429f2df63dedad981bc4d86eeab655d1f9b168dbbd23f4dd2fe69503b89403cdbcc53f05631048a3b3bd0531e027bf86ec4b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "balanced-match@4.0.4",
+      "type": "library",
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "scope": "required",
+      "description": "Match balanced character pairs, like \"{\" and \"}\"",
+      "purl": "pkg:npm/balanced-match@4.0.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/juliangruber/balanced-match.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "04bae011c453c17da8ea01b118e08dc8cbc64a9df96287ee633c3d87520c4d198aaadb40659554ebb6dd6fd3ebdaf50703cfa3de2dad25f8cee82ebee26c864c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "buffer@5.7.1",
+      "type": "library",
+      "name": "buffer",
+      "version": "5.7.1",
+      "scope": "required",
+      "author": "Feross Aboukhadijeh",
+      "description": "Node.js Buffer API, for the browser",
+      "purl": "pkg:npm/buffer@5.7.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/buffer/-/buffer-5.7.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/feross/buffer.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/feross/buffer"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/feross/buffer/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "10773220f050e0148696f8c1d7a9392a0009dbb088b0763fd8906609145ea38f32f6b43731a533597dca56505ae14eccc97d361dd563d0aec2dd6681de3bbb15"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "buffer-crc32@0.2.13",
+      "type": "library",
+      "name": "buffer-crc32",
+      "version": "0.2.13",
+      "scope": "required",
+      "author": "Brian J. Brennan <brianloveswords@gmail.com>",
+      "description": "A pure javascript CRC32 algorithm that plays nice with binary data",
+      "purl": "pkg:npm/buffer-crc32@0.2.13",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/brianloveswords/buffer-crc32.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/brianloveswords/buffer-crc32"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "54ef47b7ffa9dd237b48a5aa72b804ce319b4522584f1f90d694d00b4c2b5aa1f1d2fa49ada43a1ad1f1f2dbdc835ae52b56f2854e6071cc603a08fb0744c391"
         }
       ],
       "licenses": [
@@ -386,6 +1189,48 @@
         {
           "alg": "SHA-512",
           "content": "fb2b3df7b53dea9a382b1fc0069042aa103d12ec49690583420ef6f791f8841a61bf72198346e804abb0629b78617a7a319e4099942753fb72313951a5a49e8e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "compress-commons@4.1.2",
+      "type": "library",
+      "name": "compress-commons",
+      "version": "4.1.2",
+      "scope": "required",
+      "author": "Chris Talkington",
+      "description": "a library that defines a common interface for working with archive formats within node",
+      "purl": "pkg:npm/compress-commons@4.1.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/compress-commons/-/compress-commons-4.1.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/archiverjs/node-compress-commons.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/archiverjs/node-compress-commons"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/archiverjs/node-compress-commons/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0f7b8c1ed19cfdf70ed46b75fcbee2d5edf754ebc3e00f617d02cffba7b077e06f1bf810f38621e287ed12101d8d2320060c062fe8eca694fb258369a3a3071e"
         }
       ],
       "licenses": [
@@ -521,6 +1366,44 @@
       ]
     },
     {
+      "bom-ref": "core-util-is@1.0.3",
+      "type": "library",
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "scope": "required",
+      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
+      "description": "The `util.is*` functions introduced in Node v0.12.",
+      "purl": "pkg:npm/core-util-is@1.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/isaacs/core-util-is"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/isaacs/core-util-is/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "65006f8b50dca49e060ea6a78ee719d878f7c043b9a590d2f3d0566e472bbddc64b09a2bc140c365a997f65745929f5ac369660432e090e6c40380d6349f4561"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "cors@2.8.6",
       "type": "library",
       "name": "cors",
@@ -540,6 +1423,90 @@
         {
           "alg": "SHA-512",
           "content": "b49b590411c0eaf8c801a17a12721aaba95a0413fd6aafd8de8b9526311fa076d105c1c100761c321ff0f0b0eb9363ef20c32af209a8a5ae43e15f1199baf11b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "crc-32@1.2.2",
+      "type": "library",
+      "name": "crc-32",
+      "version": "1.2.2",
+      "scope": "required",
+      "author": "sheetjs",
+      "description": "Pure-JS CRC-32",
+      "purl": "pkg:npm/crc-32@1.2.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/crc-32/-/crc-32-1.2.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/SheetJS/js-crc32.git"
+        },
+        {
+          "type": "website",
+          "url": "https://sheetjs.com/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/SheetJS/js-crc32/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "44e9b308aad39cec326cf709029000e960568a3db71d57c654d2aaaab669bb264e1ea2b60b01d2be91aecadfd434dbda22311df17e48146a78321f887b520725"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "crc32-stream@4.0.3",
+      "type": "library",
+      "name": "crc32-stream",
+      "version": "4.0.3",
+      "scope": "required",
+      "author": "Chris Talkington",
+      "description": "a streaming CRC32 checksumer",
+      "purl": "pkg:npm/crc32-stream@4.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/crc32-stream/-/crc32-stream-4.0.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/archiverjs/node-crc32-stream.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/archiverjs/node-crc32-stream"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/archiverjs/node-crc32-stream/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "353ef0d89554ec316ba0575891eabc732c31ae08cf1d691d5f5c23a514173d7e40b1ec2cded03e1a1b7a95d7503b9324ba67dfa775fb184aa4bb77a98f6b6823"
         }
       ],
       "licenses": [
@@ -578,6 +1545,44 @@
         {
           "alg": "SHA-512",
           "content": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "dayjs@1.11.23",
+      "type": "library",
+      "name": "dayjs",
+      "version": "1.11.23",
+      "scope": "required",
+      "author": "iamkun",
+      "description": "2KB immutable date time library alternative to Moment.js with the same modern API ",
+      "purl": "pkg:npm/dayjs@1.11.23",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/iamkun/dayjs.git"
+        },
+        {
+          "type": "website",
+          "url": "https://day.js.org"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4034c25343343314778507e794325fc1e91089a6a79b5b9b383db7d6eef758172443f7ec6a6c112e2136181cfa0f76bfc45d4d81f8832c98d705ad6160e613b5"
         }
       ],
       "licenses": [
@@ -695,6 +1700,36 @@
       ]
     },
     {
+      "bom-ref": "duplexer2@0.1.4",
+      "type": "library",
+      "name": "duplexer2",
+      "version": "0.1.4",
+      "scope": "required",
+      "author": "Conrad Pankoff <deoxxa@fknsrs.biz> (http://www.fknsrs.biz/)",
+      "description": "Like duplexer but using streams3",
+      "purl": "pkg:npm/duplexer2@0.1.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/duplexer2/-/duplexer2-0.1.4.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6ac2c555f596b49f746723941ccaa4eff4b6c3682e40ac542368ad8f777dd800c78715126c23068b57f5701709ef13354e8fa913f2a16f0a35cae35b3043ca78"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "ee-first@1.1.1",
       "type": "library",
       "name": "ee-first",
@@ -743,6 +1778,48 @@
         {
           "alg": "SHA-512",
           "content": "988b5e60e36211f738c567f6175597a2f87573c9e9cd2d34bcd7a250f770145f909552678be80dbe9425b4b3108686fcadec3f6d659cfdb193b94af41141add3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "end-of-stream@1.4.5",
+      "type": "library",
+      "name": "end-of-stream",
+      "version": "1.4.5",
+      "scope": "required",
+      "author": "Mathias Buus <mathiasbuus@gmail.com>",
+      "description": "Call a callback when a readable/writable/duplex stream has completed or failed.",
+      "purl": "pkg:npm/end-of-stream@1.4.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/mafintosh/end-of-stream.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mafintosh/end-of-stream"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mafintosh/end-of-stream/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a2810673a1cfdbac57abf37e18218e4f424a08b0c6aead9b41466b43b832ac989900d27ff180d3c53a5005718c9fe59b2105cd569c96ca69bb2985480909f23a"
         }
       ],
       "licenses": [
@@ -1022,6 +2099,40 @@
       ]
     },
     {
+      "bom-ref": "exceljs@4.4.0",
+      "type": "library",
+      "name": "exceljs",
+      "version": "4.4.0",
+      "scope": "required",
+      "author": "Guyon Roche",
+      "description": "Excel Workbook Manager - Read and Write xlsx and csv Files.",
+      "purl": "pkg:npm/exceljs@4.4.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/exceljs/-/exceljs-4.4.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/exceljs/exceljs.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5dcb6f29a10c6a3d488bda033aa6d6ffa7b5817927498e20fda2c20e270e5ea044e0cd27456914bb43d3a7ef943cdce8158d7604d1cc7ecfd569d2884ba965be"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "express@5.3.0",
       "type": "library",
       "name": "express",
@@ -1083,6 +2194,44 @@
         {
           "alg": "SHA-512",
           "content": "74984e115abae69906743bccd6cc3fc3c15b6530becef6df2b9dec5bfef05cb9c868dc3aa7d943f51e63cfced3d5703238aaf153c2020e589b5bd56f959f69e1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fast-csv@4.3.6",
+      "type": "library",
+      "name": "fast-csv",
+      "version": "4.3.6",
+      "scope": "required",
+      "author": "Doug Martin",
+      "description": "CSV parser and writer",
+      "purl": "pkg:npm/fast-csv@4.3.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fast-csv/-/fast-csv-4.3.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/C2FO/fast-csv.git"
+        },
+        {
+          "type": "website",
+          "url": "http://c2fo.github.com/fast-csv"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d91352a6ec30b0918fd1fac6b0e9936fda1417e5641523384b22d30e0c1fd9c8875936ab3749504c2f85d9ffede49f508d6f9ceb954520002ef391acbcc22eb3"
         }
       ],
       "licenses": [
@@ -1267,6 +2416,86 @@
       ]
     },
     {
+      "bom-ref": "fs-constants@1.0.0",
+      "type": "library",
+      "name": "fs-constants",
+      "version": "1.0.0",
+      "scope": "required",
+      "author": "Mathias Buus (@mafintosh)",
+      "description": "Require constants across node and the browser",
+      "purl": "pkg:npm/fs-constants@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fs-constants/-/fs-constants-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/mafintosh/fs-constants.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mafintosh/fs-constants"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mafintosh/fs-constants/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cba380c284887fb1728cc22ff78bbe6f9add85e6448f347adc64f26499b9aa1e018bed988302c2708fdf3c56642f93d28b13ade9934a9bec3e1dfa7f05c8b0a3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fs-extra@11.3.1",
+      "type": "library",
+      "name": "fs-extra",
+      "version": "11.3.1",
+      "scope": "required",
+      "author": "JP Richardson <jprichardson@gmail.com>",
+      "description": "fs-extra contains methods that aren't included in the vanilla Node.js fs package. Such as recursive mkdir, copy, and remove.",
+      "purl": "pkg:npm/fs-extra@11.3.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fs-extra/-/fs-extra-11.3.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/jprichardson/node-fs-extra"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/jprichardson/node-fs-extra"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "797bc61b067908bd7b652c0759dddb6e093b514a45e88147b4fe7b35861a90fbc73acf060e00dee4a248dfa8c82730e427a7898eecd103c78141be9290ab9ed2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "function-bind@1.1.2",
       "type": "library",
       "name": "function-bind",
@@ -1393,6 +2622,40 @@
       ]
     },
     {
+      "bom-ref": "glob@14.0.6",
+      "type": "library",
+      "name": "glob",
+      "version": "14.0.6",
+      "scope": "required",
+      "author": "Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me/)",
+      "description": "the most correct and second fastest glob implementation in JavaScript",
+      "purl": "pkg:npm/glob@14.0.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/glob/-/glob-14.0.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git@github.com:isaacs/node-glob.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3b05e354fdacbd8e44c8b63be557a4f7a0bca8ae3782aaede31b19faa4882dd9da12224f5e477ada671f512371fd3404ad045dbb9b8ce6417aeec7ce36b6a02b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "gopd@1.2.0",
       "type": "library",
       "name": "gopd",
@@ -1430,6 +2693,39 @@
         {
           "license": {
             "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "graceful-fs@4.2.12",
+      "type": "library",
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "scope": "required",
+      "description": "A drop-in replacement for fs, making various improvements.",
+      "purl": "pkg:npm/graceful-fs@4.2.12",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.12.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/isaacs/node-graceful-fs"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8aec86176138a1a7d07cfb11ac6db0b58d882eea4c86fb5dae1cebc41fb455c8ec3e948fb6da5f61d8e71851ac4e2e4c6891632358ce2873d0e944db4e3f5303"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
           }
         }
       ]
@@ -1614,6 +2910,73 @@
         {
           "alg": "SHA-512",
           "content": "20a5e9bc8ce39c2f574c051b54170c7c64b410f6885ed5babfecebf91469fa1a942c4a68d28c196b1eb0c91c0f3896d66f38d8b29430bac4ec7d5af489f878b9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "ieee754@1.2.1",
+      "type": "library",
+      "name": "ieee754",
+      "version": "1.2.1",
+      "scope": "required",
+      "author": "Feross Aboukhadijeh",
+      "description": "Read/write IEEE754 floating point numbers from/to a Buffer or array-like object",
+      "purl": "pkg:npm/ieee754@1.2.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/feross/ieee754.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "75ccaa843bd7d42e3a95765c56a0a92be16d31141574830debf0dfe63b36ce8b94b2a1bb23ab05c62b480beeca60adbd29d5ce2c776ef732f8b059e85509ea68"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "immediate@3.0.6",
+      "type": "library",
+      "name": "immediate",
+      "version": "3.0.6",
+      "scope": "required",
+      "description": "A cross browser microtask library",
+      "purl": "pkg:npm/immediate@3.0.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/calvinmetcalf/immediate.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5d7385b72a838cd0c043155f631b85ee0f4897f21b5a69a5420d8c60a387f04c484f5aa0eb1738cf24b71da10401382cd5bb5fcf1ab5e5c894898ee08d25d119"
         }
       ],
       "licenses": [
@@ -1908,6 +3271,627 @@
       ]
     },
     {
+      "bom-ref": "jsonfile@6.2.1",
+      "type": "library",
+      "name": "jsonfile",
+      "version": "6.2.1",
+      "scope": "required",
+      "author": "JP Richardson <jprichardson@gmail.com>",
+      "description": "Easily read/write JSON files.",
+      "purl": "pkg:npm/jsonfile@6.2.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/jsonfile/-/jsonfile-6.2.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git@github.com:jprichardson/node-jsonfile.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cf039374bdeb150fe545d0679ed295397ea4e5c289c047351dd8a54fbd41584bbb278d605c8076311a7ebf176e3d2c1924f581c44cefe321f5c182c91941d7e1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "jszip@3.10.2",
+      "type": "library",
+      "name": "jszip",
+      "version": "3.10.2",
+      "scope": "required",
+      "author": "Stuart Knightley <stuart@stuartk.com>",
+      "description": "Create, read and edit .zip files with JavaScript http://stuartk.com/jszip",
+      "purl": "pkg:npm/jszip@3.10.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/jszip/-/jszip-3.10.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Stuk/jszip.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "de5fab6f5e48396b54854d07e4c16a112fd3e8a87b69b6308e8b017b2fef0fa843b7cce811f7e4482e56b39486b60570de0071d8d11b8537925b5fa45a4a724d"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT OR GPL-3.0-or-later)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "lazystream@1.0.1",
+      "type": "library",
+      "name": "lazystream",
+      "version": "1.0.1",
+      "scope": "required",
+      "author": "Jonas Pommerening",
+      "description": "Open Node Streams on demand.",
+      "purl": "pkg:npm/lazystream@1.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lazystream/-/lazystream-1.0.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/jpommerening/node-lazystream.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/jpommerening/node-lazystream"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/jpommerening/node-lazystream/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6fde0688d1d0372e89353aede70eb33727df32b3645d96f72939026496f6575c5a1060a4d3ddef919da3937b6969e3f7dff3a25c2f96bcaf40c5479b9dfe676f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lie@3.3.0",
+      "type": "library",
+      "name": "lie",
+      "version": "3.3.0",
+      "scope": "required",
+      "description": "A basic but performant promise implementation",
+      "purl": "pkg:npm/lie@3.3.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lie/-/lie-3.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/calvinmetcalf/lie.git"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/calvinmetcalf/lie/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "51a88c27379646512e8f302ec392e8918d4be5e70d41864a7e6c99f4bef00c76ffa797ad29ac5786884172bc341186f2f86fcd039daf452378377f5dc47008c1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.defaults@4.2.0",
+      "type": "library",
+      "name": "lodash.defaults",
+      "version": "4.2.0",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.defaults` exported as a module.",
+      "purl": "pkg:npm/lodash.defaults@4.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.defaults/-/lodash.defaults-4.2.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "aa3c4f2c7777af90e7b1d19a72a38c53aa5bfdabc9cdd87db455f6ca6828644dbb0668d7acdcbfcb82e86a24de01bf8ede02fc01fa491ada9f5ff69eda579861"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.difference@4.5.0",
+      "type": "library",
+      "name": "lodash.difference",
+      "version": "4.5.0",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.difference` exported as a module.",
+      "purl": "pkg:npm/lodash.difference@4.5.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.difference/-/lodash.difference-4.5.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "752da3f96dba4d0eed69004637c2db6ead38b2c5777a6470e0d639f1612b9533b6f6922a4b41e6a13e5a27df93510d4ddc6f893994a38b87ae82c5b01a9f723c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.escaperegexp@4.1.2",
+      "type": "library",
+      "name": "lodash.escaperegexp",
+      "version": "4.1.2",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.escapeRegExp` exported as a module.",
+      "purl": "pkg:npm/lodash.escaperegexp@4.1.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.escaperegexp/-/lodash.escaperegexp-4.1.2.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4ccf5806fc82f38671137ae07de7f151689028b8a5b2d0fa93b3d31adeb07dbb5717c8b12092ce2f7558c95ff3f9988f2ec57102c280155c1695679bd98f18cb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.flatten@4.4.0",
+      "type": "library",
+      "name": "lodash.flatten",
+      "version": "4.4.0",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.flatten` exported as a module.",
+      "purl": "pkg:npm/lodash.flatten@4.4.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.flatten/-/lodash.flatten-4.4.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0b93766770e09e72abd0b3a9bff84a0a029d6fb659c1a7c8aec7acbdeea59b3bd921165119a67f97a43cfb65bb35a4fe6703b77c59520b30b3ac30857497d9e2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.groupby@4.6.0",
+      "type": "library",
+      "name": "lodash.groupby",
+      "version": "4.6.0",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.groupBy` exported as a module.",
+      "purl": "pkg:npm/lodash.groupby@4.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.groupby/-/lodash.groupby-4.6.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e5d716c66db7f95028cfe6b02a605a881bf3a31f3e46a3201618bb52f5fd0c766bd877711d733f5ab7fc71f2a9b16dfb44daefb4f9fa852c0daaead220b6e627"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.isboolean@3.0.3",
+      "type": "library",
+      "name": "lodash.isboolean",
+      "version": "3.0.3",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.isBoolean` exported as a module.",
+      "purl": "pkg:npm/lodash.isboolean@3.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.isboolean/-/lodash.isboolean-3.0.3.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "073e66ba9cb64956cf1d4441f7c540730f9a1e1e2f455e483cd8482d40ac3b3466b13992435ee322eaa8a407a7b56a1e864b7119df5efe16c85eaf7cd3fd5026"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.isequal@4.5.0",
+      "type": "library",
+      "name": "lodash.isequal",
+      "version": "4.5.0",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The Lodash method `_.isEqual` exported as a module.",
+      "purl": "pkg:npm/lodash.isequal@4.5.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.isequal/-/lodash.isequal-4.5.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a43a3796ef0985f8ea96ce8690c8296a1b05f640b26b2860ca48f22cc3454ca5aba5574042d6320789ae00c5a8cc10788a0fddb56026b0cc4b108f30bb3f8361"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.isfunction@3.0.9",
+      "type": "library",
+      "name": "lodash.isfunction",
+      "version": "3.0.9",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The Lodash method `_.isFunction` exported as a module.",
+      "purl": "pkg:npm/lodash.isfunction@3.0.9",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.isfunction/-/lodash.isfunction-3.0.9.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "022ad7363d79b9120c30f8a19e42270788b734779be2206d360f56456b8ada8df54be78fc303660cf6932f7a3b75327e5573598a6eeb16ce2bc4de18535a1427"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.isnil@4.0.0",
+      "type": "library",
+      "name": "lodash.isnil",
+      "version": "4.0.0",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.isNil` exported as a module.",
+      "purl": "pkg:npm/lodash.isnil@4.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.isnil/-/lodash.isnil-4.0.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ba9d8cceadf9e399b05673214c331d7e81b53aeae903fb39b7cf099905fcd3d787dc2f38f758aedac7ca8537e142d298efca0f36189a1c95294ff7540c002d9e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.isplainobject@4.0.6",
+      "type": "library",
+      "name": "lodash.isplainobject",
+      "version": "4.0.6",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.isPlainObject` exported as a module.",
+      "purl": "pkg:npm/lodash.isplainobject@4.0.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.isplainobject/-/lodash.isplainobject-4.0.6.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a125f3696ca908c1e43c2dcdbc111a3c77f42ac0399af3eb38f810583b1b83c9fba2b676f743340660bf8e0459e2f709e834c0863aec49881db16fc5f8c14e04"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.isundefined@3.0.1",
+      "type": "library",
+      "name": "lodash.isundefined",
+      "version": "3.0.1",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The modern build of lodash’s `_.isUndefined` as a module.",
+      "purl": "pkg:npm/lodash.isundefined@3.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.isundefined/-/lodash.isundefined-3.0.1.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3170758acdecf3df7f703f2385e61813657da931f02afb7e9e90b0a43fb54b19b74377040970a26078de1d65cdc2be90d123813eb6140f17a776b3ba82855310"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.union@4.6.0",
+      "type": "library",
+      "name": "lodash.union",
+      "version": "4.6.0",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.union` exported as a module.",
+      "purl": "pkg:npm/lodash.union@4.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.union/-/lodash.union-4.6.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "738a41d82746ac676330a60b03e5e24433bb6343d141b9bf1b383ca8c8fe407fa91550284e9e6c0693b4a1d2f7163a0f0868caf7aa7aaac3fec90a222e838173"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lodash.uniq@4.5.0",
+      "type": "library",
+      "name": "lodash.uniq",
+      "version": "4.5.0",
+      "scope": "required",
+      "author": "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)",
+      "description": "The lodash method `_.uniq` exported as a module.",
+      "purl": "pkg:npm/lodash.uniq@4.5.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lodash.uniq/-/lodash.uniq-4.5.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://lodash.com/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c5f05a5d077daf277d765483be7bc8d25bf17cb2656006735e89946332cab5478e42f38fe698aa016b86b6b8567aa6972bd861a0cfe2c89739015f977ec5f71d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lru-cache@11.6.0",
+      "type": "library",
+      "name": "lru-cache",
+      "version": "11.6.0",
+      "scope": "required",
+      "author": "Isaac Z. Schlueter <i@izs.me>",
+      "description": "A cache object that deletes the least-recently-used items.",
+      "purl": "pkg:npm/lru-cache@11.6.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+ssh://git@github.com/isaacs/node-lru-cache.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "624cc197b99fea52674321bbde1420fdc3f849c3d59dede0948e4c5a50517476b0a6e82894d1d2404ea1410f7c26148b95d88ca42d090b7f0352066c2aa5eb0d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "math-intrinsics@1.1.0",
       "type": "library",
       "name": "math-intrinsics",
@@ -2067,6 +4051,70 @@
       ]
     },
     {
+      "bom-ref": "minimatch@11.0.17",
+      "type": "library",
+      "name": "minimatch",
+      "version": "11.0.17",
+      "scope": "required",
+      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)",
+      "description": "a glob matcher in javascript",
+      "purl": "pkg:npm/minimatch@11.0.17",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.17.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+ssh://git@github.com/isaacs/minimatch.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "49d9e164e00e3eb7495d46803b5a453c7617eea36663b86a34fc8fbc8a20f2b07d85fe02d1c1dbd0b20cea600e2b577167f03e0772f836b95f6d7a191e4728d5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "minipass@7.1.3",
+      "type": "library",
+      "name": "minipass",
+      "version": "7.1.3",
+      "scope": "required",
+      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
+      "description": "minimal implementation of a PassThrough stream",
+      "purl": "pkg:npm/minipass@7.1.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b44047a839c8a0cff5ad7304d738246bd83a43695ca029311cbb9cece0c9e41c5b3f977873667970682d5c092ee7ddb4d02c7b762b874ce61f4810fc9fa9a6f0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "ms@2.1.3",
       "type": "library",
       "name": "ms",
@@ -2114,6 +4162,78 @@
         {
           "alg": "SHA-512",
           "content": "34c3c144c2608901e36ddf29846dd579b771e246751f5db5adb97922432a78eb1a869b41f412a8fddee8277cd35ea4e06a09f66d694d497921d10506337d5162"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "node-int64@0.4.0",
+      "type": "library",
+      "name": "node-int64",
+      "version": "0.4.0",
+      "scope": "required",
+      "author": "Robert Kieffer <robert@broofa.com>",
+      "description": "Support for representing 64-bit integers in JavaScript",
+      "purl": "pkg:npm/node-int64@0.4.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/node-int64/-/node-int64-0.4.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/broofa/node-int64"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3b9973f75c5239ea173fa0ee9721df965a6af84834d0c5a2b5921bb4f7e8484bea207765e607dc63a858cc35a78f4a83e6dcf9d8f234f2ef6a52f49579405e1f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "normalize-path@3.0.0",
+      "type": "library",
+      "name": "normalize-path",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Jon Schlinkert (https://github.com/jonschlinkert)",
+      "description": "Normalize slashes in a file path to be posix/unix-like forward slashes. Also condenses repeat slashes to a single slash and removes and trailing slashes, unless disabled.",
+      "purl": "pkg:npm/normalize-path@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/normalize-path/-/normalize-path-3.0.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/jonschlinkert/normalize-path"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/jonschlinkert/normalize-path/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e9e66ce4bb375ad0a2b075a9f52d86532f1daa4a468b80554b3dc66aa884e9ecee6f4e75d844b3b57530501e82e8829b4246363e76ff983e166288c24707302c"
         }
       ],
       "licenses": [
@@ -2256,6 +4376,37 @@
       ]
     },
     {
+      "bom-ref": "pako@1.0.11",
+      "type": "library",
+      "name": "pako",
+      "version": "1.0.11",
+      "scope": "required",
+      "description": "zlib port to javascript - fast, modularized, with browser support",
+      "purl": "pkg:npm/pako@1.0.11",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pako/-/pako-1.0.11.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/nodeca/pako"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e212c1f0fcb8cd971ee6ce3277d5f3a29ab056fff218d855d4197c353982ab5efadc778adbe130553bfe95e19e2f5dc39e1db07dbaa8c153d70883b4cf8b5a63"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT AND Zlib)"
+        }
+      ]
+    },
+    {
       "bom-ref": "parseurl@1.3.3",
       "type": "library",
       "name": "parseurl",
@@ -2315,6 +4466,40 @@
       ]
     },
     {
+      "bom-ref": "path-scurry@3.0.3",
+      "type": "library",
+      "name": "path-scurry",
+      "version": "3.0.3",
+      "scope": "required",
+      "author": "Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me)",
+      "description": "walk paths fast and efficiently",
+      "purl": "pkg:npm/path-scurry@3.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/isaacs/path-scurry"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "21eddcdc5fbb5893940abd2bf15f2e12e9d8e528f83c6143a0166f170ec998726cffe1f91992be1ac20cf2d1cc719cbb736ed98fe53534e715cea942eed049a6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "path-to-regexp@8.4.2",
       "type": "library",
       "name": "path-to-regexp",
@@ -2344,6 +4529,103 @@
           "license": {
             "id": "MIT"
           }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pdf-lib@1.17.1",
+      "type": "library",
+      "name": "pdf-lib",
+      "version": "1.17.1",
+      "scope": "required",
+      "author": "Andrew Dillon <andrew.dillon.j@gmail.com>",
+      "description": "Create and modify PDF files with JavaScript",
+      "purl": "pkg:npm/pdf-lib@1.17.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pdf-lib/-/pdf-lib-1.17.1.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://pdf-lib.js.org"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/Hopding/pdf-lib/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "57f9a9c890284ec3787273f7d6f734c1f340d7ea76d1ebeaaa76a9d0a2e8454374624fe9df0379d83384b0be2804570b75befa865a4a3edcc9220a3aee3fd72f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pizzip@3.3.0",
+      "type": "library",
+      "name": "pizzip",
+      "version": "3.3.0",
+      "scope": "required",
+      "author": "Edgar Hipp",
+      "description": "Create, read and edit .zip files synchronously with Javascript",
+      "purl": "pkg:npm/pizzip@3.3.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pizzip/-/pizzip-3.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/open-xml-templating/pizzip"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b1e47600b5184b8674182b34b15c175889a106ca022265e91ebf84c4d7c867d1b4733bc7aa95319498301c29750411c5c94de750599924f1441166e963c70a46"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT OR GPL-3.0)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pako@2.2.0",
+      "type": "library",
+      "name": "pako",
+      "version": "2.2.0",
+      "scope": "required",
+      "description": "zlib port to javascript - fast, modularized, with browser support",
+      "purl": "pkg:npm/pako@2.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pako/-/pako-2.2.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cc9aba44fff9abe4ced8ea45577147ce53e71639a46fb35cf7d6b948d8c913ebaefcf9290a1b3e3486524b36c1a03fba9238884978df61dc23d59450f35773ff"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT AND Zlib)"
         }
       ]
     },
@@ -2379,6 +4661,47 @@
         {
           "alg": "SHA-512",
           "content": "bc2739e3eab221f282e5ed94376f0064a125c2a8cb20d822215dd1288f290eef774e368026807742b80ccc4068bb2f3238ab175577408a73b5400ac97fdc7958"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "process-nextick-args@2.0.1",
+      "type": "library",
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "scope": "required",
+      "description": "process.nextTick but always with args",
+      "purl": "pkg:npm/process-nextick-args@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/calvinmetcalf/process-nextick-args.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/calvinmetcalf/process-nextick-args"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/calvinmetcalf/process-nextick-args/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "de8b943a9421b60adb39ad7b27bfaec4e4e92136166863fbfc0868477f80fbfd5ef6c92bcde9468bf757cc4632bdbc6e6c417a5a7db2a6c7132a22891459f56a"
         }
       ],
       "licenses": [
@@ -2517,6 +4840,149 @@
       ]
     },
     {
+      "bom-ref": "readable-stream@3.6.2",
+      "type": "library",
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "scope": "required",
+      "description": "Streams3, a user-land copy of the stream library from Node.js",
+      "purl": "pkg:npm/readable-stream@3.6.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/nodejs/readable-stream"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f6efec9e20ab6370f959db04447cc71381b66025eaa06e454c7522082e1221bafa5dc2d9058d39c9af442a361e93d3b9c4e0308c6abed497460404bb43d49ca0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "readdir-glob@1.1.3",
+      "type": "library",
+      "name": "readdir-glob",
+      "version": "1.1.3",
+      "scope": "required",
+      "author": "Yann Armelin",
+      "description": "Recursive fs.readdir with streaming API and glob filtering.",
+      "purl": "pkg:npm/readdir-glob@1.1.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/readdir-glob/-/readdir-glob-1.1.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/Yqnn/node-readdir-glob.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/Yqnn/node-readdir-glob"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bf4e48da4ef137ccd7bcf0fd37ecffba15cf6a3d2c50509edab716648a41b2ac5f3fbc57150d2d8a901dff08e3d58c56c96b544b9203269386f3624ab7610054"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "brace-expansion@2.1.8",
+      "type": "library",
+      "name": "brace-expansion",
+      "version": "2.1.8",
+      "scope": "required",
+      "author": "Julian Gruber",
+      "description": "Brace expansion as known from sh/bash",
+      "purl": "pkg:npm/brace-expansion@2.1.8",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/juliangruber/brace-expansion.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/juliangruber/brace-expansion"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "067943cc3610a29953b194af3e2f3a08dce66dc6f4ed7f2e7d1f1f935ce2bda8842655c9922ab5310c830959a559cb166e3e9a597a879ebc307af6eb9bf49a8a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "minimatch@5.1.9",
+      "type": "library",
+      "name": "minimatch",
+      "version": "5.1.9",
+      "scope": "required",
+      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)",
+      "description": "a glob matcher in javascript",
+      "purl": "pkg:npm/minimatch@5.1.9",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-5.1.9.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/isaacs/minimatch.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ee8d70100d91c8c3fb22eec635b6bdbdcd11596180089382641257d862568a9d22915fb070eb2056e63db84f023e2c908641854a586e4a464f6af37bbb573617"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "require-from-string@2.0.2",
       "type": "library",
       "name": "require-from-string",
@@ -2577,6 +5043,48 @@
       ]
     },
     {
+      "bom-ref": "safe-buffer@5.2.1",
+      "type": "library",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "scope": "required",
+      "author": "Feross Aboukhadijeh",
+      "description": "Safer Node.js Buffer API",
+      "purl": "pkg:npm/safe-buffer@5.2.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/feross/safe-buffer.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/feross/safe-buffer"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/feross/safe-buffer/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ae9dd2a34eca71d9a629b1af81a37141226bedb1954959394bd12ad45fa9a5b468ef4f9879a0f1930e4377c34f37e183e9b8e7626d95b8fb825e6a6e62f9825d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "safer-buffer@2.1.2",
       "type": "library",
       "name": "safer-buffer",
@@ -2610,6 +5118,36 @@
         {
           "license": {
             "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "saxes@5.0.1",
+      "type": "library",
+      "name": "saxes",
+      "version": "5.0.1",
+      "scope": "required",
+      "author": "Louis-Dominique Dubeau <ldd@lddubeau.com>",
+      "description": "An evented streaming XML parser in JavaScript",
+      "purl": "pkg:npm/saxes@5.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/saxes/-/saxes-5.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e4b061d5396cf1cf718068f0dd0accc044e64cc564d28160beb152bd6c7ada5951da1704227aca359d866420aebb2da5bd6add9798e16e97aa73985160a14e73"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
           }
         }
       ]
@@ -2664,6 +5202,36 @@
         {
           "alg": "SHA-512",
           "content": "c515c19f4a4fa904d54220bcc3242b2acd8c3a55f6e334343ce19a8f492e96dbe8382b2d050339caf3a1015494c0e32342d4efb0f5a83421df3c6c1a6902614f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "setimmediate@1.0.5",
+      "type": "library",
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "scope": "required",
+      "author": "YuzuJS",
+      "description": "A shim for the setImmediate efficient script yielding API",
+      "purl": "pkg:npm/setimmediate@1.0.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3004c9759a7cb0ba8397febc2df4266cff3328f2d0355e81219a0882bb1c14343e46cbcafc1c5e0d03a0cb128aa21d32ffc87706a5459c2a90fe077eade8885c"
         }
       ],
       "licenses": [
@@ -2974,6 +5542,123 @@
       ]
     },
     {
+      "bom-ref": "string_decoder@1.4.0",
+      "type": "library",
+      "name": "string_decoder",
+      "version": "1.4.0",
+      "scope": "required",
+      "description": "The string_decoder module from Node core",
+      "purl": "pkg:npm/string_decoder@1.4.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/nodejs/string_decoder.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/nodejs/string_decoder"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "afc6b3836d58ebb724466786d211e897909e0d732ce19164153e9e5cc3b7f615fb921bc9728a417184c2796674ad05e43283e1f2555d6e39ac38c18bf24af145"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tar-stream@2.2.0",
+      "type": "library",
+      "name": "tar-stream",
+      "version": "2.2.0",
+      "scope": "required",
+      "author": "Mathias Buus <mathiasbuus@gmail.com>",
+      "description": "tar-stream is a streaming tar parser and generator and nothing else. It is streams2 and operates purely using streams which means you can easily extract/parse tarballs without ever hitting the file system.",
+      "purl": "pkg:npm/tar-stream@2.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tar-stream/-/tar-stream-2.2.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/mafintosh/tar-stream.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mafintosh/tar-stream"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mafintosh/tar-stream/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ba37aa6dc780060c0c6711099e4d870d8d83967519fbda0471bd4acd355f6078a8d1413a746ef59fad1df03d88e2a36f95e5abad7a668e9b7bbd9785d4b9cc65"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tmp@0.2.7",
+      "type": "library",
+      "name": "tmp",
+      "version": "0.2.7",
+      "scope": "required",
+      "author": "KARASZI István <github@spam.raszi.hu>",
+      "description": "Temporary file and directory creator",
+      "purl": "pkg:npm/tmp@0.2.7",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tmp/-/tmp-0.2.7.tgz"
+        },
+        {
+          "type": "website",
+          "url": "http://github.com/raszi/node-tmp"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/raszi/node-tmp/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7b4be8b48a69e14a36009612cd51d5eb109c6b0ba27b3dc3cea0c06eb4dcdd8c4192994de9ef9d335dd97887199c383f4294ae536cdf677af3c18f2e9049da5f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "toidentifier@1.0.1",
       "type": "library",
       "name": "toidentifier",
@@ -2999,6 +5684,48 @@
         {
           "license": {
             "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tslib@1.14.1",
+      "type": "library",
+      "name": "tslib",
+      "version": "1.14.1",
+      "scope": "required",
+      "author": "Microsoft Corp.",
+      "description": "Runtime library for TypeScript helper functions",
+      "purl": "pkg:npm/tslib@1.14.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tslib/-/tslib-1.14.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Microsoft/tslib.git"
+        },
+        {
+          "type": "website",
+          "url": "https://www.typescriptlang.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/Microsoft/TypeScript/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5e78b7e4d2b38e032bc1ebf2b074c202bb4b0e93efc9ef3357fd04e04c989f8dcfeffeeabd0c0f87d0469077b06ccba5567b5b8a099c4fbadd5f704da3dc1126"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD"
           }
         }
       ]
@@ -3033,6 +5760,86 @@
       ]
     },
     {
+      "bom-ref": "universalify@2.0.1",
+      "type": "library",
+      "name": "universalify",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Ryan Zimmerman <opensrc@ryanzim.com>",
+      "description": "Make a callback- or promise-based function support both promises and callbacks.",
+      "purl": "pkg:npm/universalify@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/RyanZim/universalify.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/RyanZim/universalify#readme"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "829b4735082120d9dcfef4c6224d12385185357c3b255ae5454b42a2725196f6b0e83b97d303b925e928f6c5ab301861f8fb18019ee85c088e9dffd42a88328b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unpdf@1.9.1",
+      "type": "library",
+      "name": "unpdf",
+      "version": "1.9.1",
+      "scope": "required",
+      "author": "Johann Schopplich <hello@johannschopplich.com>",
+      "description": "PDF extraction and rendering across all JavaScript runtimes",
+      "purl": "pkg:npm/unpdf@1.9.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unpdf/-/unpdf-1.9.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/unjs/unpdf.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/unjs/unpdf#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/unjs/unpdf/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9ced67a4cda4372778863d5f2b351553a6ef9d68c34b123dedec9c33f0e0cc8f37758c96fa935123d35e3105447de7fc7c8dd0d3a8bd96431e1351f1ad0a8aa0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "unpipe@1.0.0",
       "type": "library",
       "name": "unpipe",
@@ -3052,6 +5859,115 @@
         {
           "alg": "SHA-512",
           "content": "a63cb66d8852b2e7f05a52b03dcfa5ddc37bfb0b8994aeaecf461d2443a54036e5ea3a3f6253e2e266fc6a0524542f0117b57c36ecdec8f36a464b00de1ced29"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unzipper@0.12.5",
+      "type": "library",
+      "name": "unzipper",
+      "version": "0.12.5",
+      "scope": "required",
+      "author": "Ziggy Jonsson <ziggy.jonsson.nyc@gmail.com>",
+      "description": "Unzip cross-platform streaming API ",
+      "purl": "pkg:npm/unzipper@0.12.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unzipper/-/unzipper-0.12.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/ZJONSSON/node-unzipper.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b5760e8bd479ed48ffd99db948eb394514b3abcf3a301423da063c74f2fec65fe4bfab3a4af072a0a7c0b6f7d5784ba19ed583823776a3da7695be1354f033d0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "util-deprecate@1.0.2",
+      "type": "library",
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "scope": "required",
+      "author": "Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)",
+      "description": "The Node.js `util.deprecate()` function with browser support",
+      "purl": "pkg:npm/util-deprecate@1.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/TooTallNate/util-deprecate.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/TooTallNate/util-deprecate"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/TooTallNate/util-deprecate/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "10f0f9ab5b97c85c49a42acb9c27359c79eade039ae83641a1c008888d93692080ed5089d5424331a802cc891736c5187c3d5d68afff2d3110f318886eb1ed73"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "uuid@11.1.1",
+      "type": "library",
+      "name": "uuid",
+      "version": "11.1.1",
+      "scope": "required",
+      "description": "RFC9562 UUIDs",
+      "purl": "pkg:npm/uuid@11.1.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/uuidjs/uuid.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bc8631ac1082fcdfcaf89b37a9237cf20a3b9087cd3ecb2bfe11c27ac28240d0239a0bd84b6a2aafaf6422e7c41be3b8f8f7decce1f811b21e1c27c5a2ff1981"
         }
       ],
       "licenses": [
@@ -3169,6 +6085,120 @@
       ]
     },
     {
+      "bom-ref": "xmlchars@2.2.0",
+      "type": "library",
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "scope": "required",
+      "author": "Louis-Dominique Dubeau <ldd@lddubeau.com>",
+      "description": "Utilities for determining if characters belong to character classes defined by the XML specs.",
+      "purl": "pkg:npm/xmlchars@2.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/xmlchars/-/xmlchars-2.2.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2599c328af01d11083c3ce0535d0c022964af89b89c3eb3b2f3f2792c23b488b94dd45c926c954b61b22fae5815183b03c5c16ed6ecf44b45f50aa718ed8c50b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "zip-stream@4.1.1",
+      "type": "library",
+      "name": "zip-stream",
+      "version": "4.1.1",
+      "scope": "required",
+      "author": "Chris Talkington",
+      "description": "a streaming zip archive generator.",
+      "purl": "pkg:npm/zip-stream@4.1.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/zip-stream/-/zip-stream-4.1.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/archiverjs/node-zip-stream.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/archiverjs/node-zip-stream"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/archiverjs/node-zip-stream/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f6abf8ae50e2a295e0e04ebd93ebcc1e334deb760531ef6c64cadd96f2a70a394245678206cc0f3cc3d47f1fa2a6c016ab52d71deef445c6da1dd249a52ea1c9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "archiver-utils@3.0.4",
+      "type": "library",
+      "name": "archiver-utils",
+      "version": "3.0.4",
+      "scope": "required",
+      "author": "Chris Talkington",
+      "description": "utility functions for archiver",
+      "purl": "pkg:npm/archiver-utils@3.0.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/archiver-utils/-/archiver-utils-3.0.4.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/archiverjs/archiver-utils.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/archiverjs/archiver-utils#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/archiverjs/archiver-utils/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "29581fe17415ad38e1c969b1e9cb5ee11c689cf2d1f689c4c6e7c8d6386fc3f310e0107a22c643e604fc2eafaeffea519169daffa2681e98908a86aa14fe51cf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "zod@4.6.7",
       "type": "library",
       "name": "zod",
@@ -3250,7 +6280,34 @@
       "ref": "orqanta-or@0.1.0-dev.0",
       "dependsOn": [
         "@modelcontextprotocol/sdk@1.32.2",
+        "exceljs@4.4.0",
+        "pdf-lib@1.17.1",
+        "pizzip@3.3.0",
+        "unpdf@1.9.1",
         "zod@4.6.7"
+      ]
+    },
+    {
+      "ref": "@fast-csv/format@4.3.5",
+      "dependsOn": [
+        "@types/node@14.18.63",
+        "lodash.escaperegexp@4.1.2",
+        "lodash.isboolean@3.0.3",
+        "lodash.isequal@4.5.0",
+        "lodash.isfunction@3.0.9",
+        "lodash.isnil@4.0.0"
+      ]
+    },
+    {
+      "ref": "@fast-csv/parse@4.3.6",
+      "dependsOn": [
+        "@types/node@14.18.63",
+        "lodash.escaperegexp@4.1.2",
+        "lodash.groupby@4.6.0",
+        "lodash.isfunction@3.0.9",
+        "lodash.isnil@4.0.0",
+        "lodash.isundefined@3.0.1",
+        "lodash.uniq@4.5.0"
       ]
     },
     {
@@ -3258,6 +6315,10 @@
       "dependsOn": [
         "hono@4.13.27"
       ]
+    },
+    {
+      "ref": "@isaacs/nonrecursive-glob-match@1.1.8",
+      "dependsOn": []
     },
     {
       "ref": "@modelcontextprotocol/sdk@1.32.2",
@@ -3282,6 +6343,22 @@
       ]
     },
     {
+      "ref": "@pdf-lib/standard-fonts@1.0.0",
+      "dependsOn": [
+        "pako@1.0.11"
+      ]
+    },
+    {
+      "ref": "@pdf-lib/upng@1.0.1",
+      "dependsOn": [
+        "pako@1.0.11"
+      ]
+    },
+    {
+      "ref": "@types/node@14.18.63",
+      "dependsOn": []
+    },
+    {
       "ref": "accepts@2.0.0",
       "dependsOn": [
         "mime-types@3.0.2",
@@ -3304,6 +6381,83 @@
       ]
     },
     {
+      "ref": "archiver@5.3.2",
+      "dependsOn": [
+        "archiver-utils@2.1.0",
+        "async@3.2.6",
+        "buffer-crc32@0.2.13",
+        "readable-stream@3.6.2",
+        "readdir-glob@1.1.3",
+        "tar-stream@2.2.0",
+        "zip-stream@4.1.1"
+      ]
+    },
+    {
+      "ref": "archiver-utils@2.1.0",
+      "dependsOn": [
+        "glob@14.0.6",
+        "graceful-fs@4.2.12",
+        "lazystream@1.0.1",
+        "lodash.defaults@4.2.0",
+        "lodash.difference@4.5.0",
+        "lodash.flatten@4.4.0",
+        "lodash.isplainobject@4.0.6",
+        "lodash.union@4.6.0",
+        "normalize-path@3.0.0",
+        "readable-stream@2.3.8"
+      ]
+    },
+    {
+      "ref": "isarray@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "readable-stream@2.3.8",
+      "dependsOn": [
+        "core-util-is@1.0.3",
+        "inherits@2.0.4",
+        "isarray@1.0.0",
+        "process-nextick-args@2.0.1",
+        "safe-buffer@5.1.2",
+        "string_decoder@1.1.1",
+        "util-deprecate@1.0.2"
+      ]
+    },
+    {
+      "ref": "safe-buffer@5.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "string_decoder@1.1.1",
+      "dependsOn": [
+        "safe-buffer@5.1.2"
+      ]
+    },
+    {
+      "ref": "async@3.2.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "balanced-match@1.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "base64-js@1.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "bl@4.1.0",
+      "dependsOn": [
+        "buffer@5.7.1",
+        "inherits@2.0.4",
+        "readable-stream@3.6.2"
+      ]
+    },
+    {
+      "ref": "bluebird@3.7.2",
+      "dependsOn": []
+    },
+    {
       "ref": "body-parser@2.4.0",
       "dependsOn": [
         "bytes@3.1.2",
@@ -3319,6 +6473,27 @@
     },
     {
       "ref": "content-type@2.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "brace-expansion@5.1.6",
+      "dependsOn": [
+        "balanced-match@4.0.4"
+      ]
+    },
+    {
+      "ref": "balanced-match@4.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "buffer@5.7.1",
+      "dependsOn": [
+        "base64-js@1.5.1",
+        "ieee754@1.2.1"
+      ]
+    },
+    {
+      "ref": "buffer-crc32@0.2.13",
       "dependsOn": []
     },
     {
@@ -3340,6 +6515,15 @@
       ]
     },
     {
+      "ref": "compress-commons@4.1.2",
+      "dependsOn": [
+        "buffer-crc32@0.2.13",
+        "crc32-stream@4.0.3",
+        "normalize-path@3.0.0",
+        "readable-stream@3.6.2"
+      ]
+    },
+    {
       "ref": "content-disposition@2.0.1",
       "dependsOn": []
     },
@@ -3356,10 +6540,25 @@
       "dependsOn": []
     },
     {
+      "ref": "core-util-is@1.0.3",
+      "dependsOn": []
+    },
+    {
       "ref": "cors@2.8.6",
       "dependsOn": [
         "object-assign@4.1.1",
         "vary@1.1.2"
+      ]
+    },
+    {
+      "ref": "crc-32@1.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "crc32-stream@4.0.3",
+      "dependsOn": [
+        "crc-32@1.2.2",
+        "readable-stream@3.6.2"
       ]
     },
     {
@@ -3369,6 +6568,10 @@
         "shebang-command@2.0.0",
         "which@2.0.2"
       ]
+    },
+    {
+      "ref": "dayjs@1.11.23",
+      "dependsOn": []
     },
     {
       "ref": "debug@4.4.3",
@@ -3389,12 +6592,24 @@
       ]
     },
     {
+      "ref": "duplexer2@0.1.4",
+      "dependsOn": [
+        "readable-stream@2.3.8"
+      ]
+    },
+    {
       "ref": "ee-first@1.1.1",
       "dependsOn": []
     },
     {
       "ref": "encodeurl@2.0.3",
       "dependsOn": []
+    },
+    {
+      "ref": "end-of-stream@1.4.5",
+      "dependsOn": [
+        "once@1.4.0"
+      ]
     },
     {
       "ref": "es-define-property@1.0.1",
@@ -3427,6 +6642,20 @@
     {
       "ref": "eventsource-parser@3.1.1",
       "dependsOn": []
+    },
+    {
+      "ref": "exceljs@4.4.0",
+      "dependsOn": [
+        "archiver@5.3.2",
+        "dayjs@1.11.23",
+        "fast-csv@4.3.6",
+        "jszip@3.10.2",
+        "readable-stream@3.6.2",
+        "saxes@5.0.1",
+        "tmp@0.2.7",
+        "unzipper@0.12.5",
+        "uuid@11.1.1"
+      ]
     },
     {
       "ref": "express@5.3.0",
@@ -3470,6 +6699,13 @@
       ]
     },
     {
+      "ref": "fast-csv@4.3.6",
+      "dependsOn": [
+        "@fast-csv/format@4.3.5",
+        "@fast-csv/parse@4.3.6"
+      ]
+    },
+    {
       "ref": "fast-deep-equal@3.1.3",
       "dependsOn": []
     },
@@ -3495,6 +6731,18 @@
     {
       "ref": "fresh@2.0.0",
       "dependsOn": []
+    },
+    {
+      "ref": "fs-constants@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "fs-extra@11.3.1",
+      "dependsOn": [
+        "graceful-fs@4.2.12",
+        "jsonfile@6.2.1",
+        "universalify@2.0.1"
+      ]
     },
     {
       "ref": "function-bind@1.1.2",
@@ -3523,7 +6771,19 @@
       ]
     },
     {
+      "ref": "glob@14.0.6",
+      "dependsOn": [
+        "minimatch@11.0.17",
+        "minipass@7.1.3",
+        "path-scurry@3.0.3"
+      ]
+    },
+    {
       "ref": "gopd@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "graceful-fs@4.2.12",
       "dependsOn": []
     },
     {
@@ -3555,6 +6815,14 @@
       "dependsOn": [
         "safer-buffer@2.1.2"
       ]
+    },
+    {
+      "ref": "ieee754@1.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "immediate@3.0.6",
+      "dependsOn": []
     },
     {
       "ref": "inherits@2.0.4",
@@ -3589,6 +6857,90 @@
       "dependsOn": []
     },
     {
+      "ref": "jsonfile@6.2.1",
+      "dependsOn": [
+        "universalify@2.0.1",
+        "graceful-fs@4.2.12"
+      ]
+    },
+    {
+      "ref": "jszip@3.10.2",
+      "dependsOn": [
+        "lie@3.3.0",
+        "pako@1.0.11",
+        "readable-stream@2.3.8",
+        "setimmediate@1.0.5"
+      ]
+    },
+    {
+      "ref": "lazystream@1.0.1",
+      "dependsOn": [
+        "readable-stream@2.3.8"
+      ]
+    },
+    {
+      "ref": "lie@3.3.0",
+      "dependsOn": [
+        "immediate@3.0.6"
+      ]
+    },
+    {
+      "ref": "lodash.defaults@4.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.difference@4.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.escaperegexp@4.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.flatten@4.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.groupby@4.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.isboolean@3.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.isequal@4.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.isfunction@3.0.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.isnil@4.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.isplainobject@4.0.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.isundefined@3.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.union@4.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lodash.uniq@4.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lru-cache@11.6.0",
+      "dependsOn": []
+    },
+    {
       "ref": "math-intrinsics@1.1.0",
       "dependsOn": []
     },
@@ -3611,6 +6963,17 @@
       ]
     },
     {
+      "ref": "minimatch@11.0.17",
+      "dependsOn": [
+        "@isaacs/nonrecursive-glob-match@1.1.8",
+        "brace-expansion@5.1.6"
+      ]
+    },
+    {
+      "ref": "minipass@7.1.3",
+      "dependsOn": []
+    },
+    {
       "ref": "ms@2.1.3",
       "dependsOn": []
     },
@@ -3619,6 +6982,14 @@
       "dependsOn": [
         "content-type@2.1.0"
       ]
+    },
+    {
+      "ref": "node-int64@0.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "normalize-path@3.0.0",
+      "dependsOn": []
     },
     {
       "ref": "object-assign@4.1.1",
@@ -3641,6 +7012,10 @@
       ]
     },
     {
+      "ref": "pako@1.0.11",
+      "dependsOn": []
+    },
+    {
       "ref": "parseurl@1.3.3",
       "dependsOn": []
     },
@@ -3649,11 +7024,41 @@
       "dependsOn": []
     },
     {
+      "ref": "path-scurry@3.0.3",
+      "dependsOn": [
+        "lru-cache@11.6.0",
+        "minipass@7.1.3"
+      ]
+    },
+    {
       "ref": "path-to-regexp@8.4.2",
       "dependsOn": []
     },
     {
+      "ref": "pdf-lib@1.17.1",
+      "dependsOn": [
+        "@pdf-lib/standard-fonts@1.0.0",
+        "@pdf-lib/upng@1.0.1",
+        "pako@1.0.11",
+        "tslib@1.14.1"
+      ]
+    },
+    {
+      "ref": "pizzip@3.3.0",
+      "dependsOn": [
+        "pako@2.2.0"
+      ]
+    },
+    {
+      "ref": "pako@2.2.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkce-challenge@5.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "process-nextick-args@2.0.1",
       "dependsOn": []
     },
     {
@@ -3684,6 +7089,32 @@
       ]
     },
     {
+      "ref": "readable-stream@3.6.2",
+      "dependsOn": [
+        "inherits@2.0.4",
+        "string_decoder@1.4.0",
+        "util-deprecate@1.0.2"
+      ]
+    },
+    {
+      "ref": "readdir-glob@1.1.3",
+      "dependsOn": [
+        "minimatch@5.1.9"
+      ]
+    },
+    {
+      "ref": "brace-expansion@2.1.8",
+      "dependsOn": [
+        "balanced-match@1.0.2"
+      ]
+    },
+    {
+      "ref": "minimatch@5.1.9",
+      "dependsOn": [
+        "brace-expansion@2.1.8"
+      ]
+    },
+    {
       "ref": "require-from-string@2.0.2",
       "dependsOn": []
     },
@@ -3698,8 +7129,18 @@
       ]
     },
     {
+      "ref": "safe-buffer@5.2.1",
+      "dependsOn": []
+    },
+    {
       "ref": "safer-buffer@2.1.2",
       "dependsOn": []
+    },
+    {
+      "ref": "saxes@5.0.1",
+      "dependsOn": [
+        "xmlchars@2.2.0"
+      ]
     },
     {
       "ref": "send@1.2.1",
@@ -3725,6 +7166,10 @@
         "parseurl@1.3.3",
         "send@1.2.1"
       ]
+    },
+    {
+      "ref": "setimmediate@1.0.5",
+      "dependsOn": []
     },
     {
       "ref": "setprototypeof@1.2.0",
@@ -3781,7 +7226,31 @@
       "dependsOn": []
     },
     {
+      "ref": "string_decoder@1.4.0",
+      "dependsOn": [
+        "safe-buffer@5.2.1"
+      ]
+    },
+    {
+      "ref": "tar-stream@2.2.0",
+      "dependsOn": [
+        "bl@4.1.0",
+        "end-of-stream@1.4.5",
+        "fs-constants@1.0.0",
+        "inherits@2.0.4",
+        "readable-stream@3.6.2"
+      ]
+    },
+    {
+      "ref": "tmp@0.2.7",
+      "dependsOn": []
+    },
+    {
       "ref": "toidentifier@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "tslib@1.14.1",
       "dependsOn": []
     },
     {
@@ -3793,7 +7262,33 @@
       ]
     },
     {
+      "ref": "universalify@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "unpdf@1.9.1",
+      "dependsOn": []
+    },
+    {
       "ref": "unpipe@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "unzipper@0.12.5",
+      "dependsOn": [
+        "bluebird@3.7.2",
+        "duplexer2@0.1.4",
+        "fs-extra@11.3.1",
+        "graceful-fs@4.2.12",
+        "node-int64@0.4.0"
+      ]
+    },
+    {
+      "ref": "util-deprecate@1.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "uuid@11.1.1",
       "dependsOn": []
     },
     {
@@ -3809,6 +7304,33 @@
     {
       "ref": "wrappy@1.0.2",
       "dependsOn": []
+    },
+    {
+      "ref": "xmlchars@2.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "zip-stream@4.1.1",
+      "dependsOn": [
+        "archiver-utils@3.0.4",
+        "compress-commons@4.1.2",
+        "readable-stream@3.6.2"
+      ]
+    },
+    {
+      "ref": "archiver-utils@3.0.4",
+      "dependsOn": [
+        "glob@14.0.6",
+        "graceful-fs@4.2.12",
+        "lazystream@1.0.1",
+        "lodash.defaults@4.2.0",
+        "lodash.difference@4.5.0",
+        "lodash.flatten@4.4.0",
+        "lodash.isplainobject@4.0.6",
+        "lodash.union@4.6.0",
+        "normalize-path@3.0.0",
+        "readable-stream@3.6.2"
+      ]
     },
     {
       "ref": "zod@4.6.7",
