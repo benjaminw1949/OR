@@ -52,5 +52,5 @@ Additional OR tool `edit_spreadsheet` provides a dedicated range API. The origin
 | Management UX | Original local browser UI and relay dashboard | HTTP, real Chrome and native WebKit smoke pass; notarized distribution and rich file-preview UX open |
 | Standard local MCP clients | SDK stdio discovery and actual tool calls | local test passes; Codex CLI config syntax checked, actual Codex/Claude session pending |
 | Web MCP clients | OAuth-protected Streamable HTTP, no proprietary dependency | local OAuth and TLS contracts pass; ChatGPT/Claude external integration and marketplace approval unverified |
-| macOS, Windows, Linux | macOS interactive terminal and cross-platform Node file/remote code | macOS verified locally; successful hosted matrix on all three OSes, terminal skipped on Windows/Linux |
+| macOS, Windows, Linux | macOS interactive terminal and cross-platform Node file/remote code | macOS: 10/10; Ubuntu and Windows: 9 passed, 1 macOS-terminal skip each ([CI](https://github.com/benjaminw1949/OR/actions/runs/50214990352)) |
 | Packaging | Locked source and npm archive with shrinkwrap | archive build and extracted locked install verified; native macOS development bundle smoke passed |

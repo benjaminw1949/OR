@@ -7,7 +7,7 @@ Synthetic fixture runs on Darwin arm64 with Node 25.9.0 and npm 11.18.0. Ordinar
 | Command | Observed outcome |
 |---|---|
 | `npm ci --ignore-scripts` from extracted locked archive (offline cache) | Installed graph successfully; full final extracted-package suite passed 10/10 |
-| `npm test` | 9 passed, 0 failed, 0 skipped after expanded local and relay tests |
+| `npm test` | 10 passed, 0 failed, 0 skipped after expanded local and relay tests |
 | `node test/browser-smoke.mjs` | Passed real isolated Chrome UI: owner unlock, pair, device connect, token issue, deny then approve write, revoke |
 | `npm audit --omit=dev` | Zero reported vulnerabilities after dependency remediation |
 | `npm run package` | Built 56-file archive with shrinkwrap, tests, scripts, native sources and license notices; archive contents checked |
@@ -28,3 +28,15 @@ The local terminal suite includes attempted reads/writes outside the fixture, ne
 - Native macOS package: Swift/AppKit/WebKit executable built, development ad-hoc code-signature verified, packaged loopback service and real WebKit unlock smoke passed. An intermittent WebKit initialization race on re-test was corrected by waiting for the JavaScript module's explicit readiness flag; two repeated bundle UI tests and the regular Chrome smoke passed afterward.
 - Expanded local suite after state locking, OAuth access expiry/replay, rate limiting and fuzzy diagnostics: 10 passed, 0 failed, 0 skipped.
 - Final local native and locked-source archive rebuild succeeded after adding the fuzzy algorithm, Saxes notice and state lock. The final extracted archive passed 10 of 10 tests. GitHub private vulnerability reporting was enabled and verified.
+
+## Native-app and security milestone
+
+[Commit 91ed8334d39a1d3fc83fe1d25830de978ac79b37](https://github.com/benjaminw1949/OR/commit/91ed8334d39a1d3fc83fe1d25830de978ac79b37) — [hosted matrix run 50214990352](https://github.com/benjaminw1949/OR/actions/runs/50214990352), completed successfully.
+
+| OS | Passed | Failed | Skipped | Locked install / audit / archive | Native bundle |
+|---|---:|---:|---:|---|---|
+| macOS | 10 | 0 | 0 | Passed; zero reported vulnerabilities | Built and service smoke passed |
+| Ubuntu | 9 | 0 | 1 | Passed; zero reported vulnerabilities | Pending |
+| Windows | 9 | 0 | 1 | Passed; zero reported vulnerabilities | Pending |
+
+The skipped test is the macOS-only contained terminal. The source archive was 56 files on all three platforms. The final local ad-hoc-signed macOS bundle additionally passed WebKit UI smoke; the full browser workflow passed in Chrome. The final Gitleaks scan covered all six reachable implementation-history commits and found no leaks. The internal development handoff and generated local state are absent from public Git tracking and source packages. No release tag, marketplace approval or production deployment is claimed.
