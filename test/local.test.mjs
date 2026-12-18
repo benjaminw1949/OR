@@ -38,6 +38,10 @@ test('real stdio MCP SDK client discovers and invokes local tools', async t => {
   assert.equal(fs.readFileSync(path.join(root, 'docs/a.txt'), 'utf8'), 'first\r\nsecond\r\n');
   assert.equal(json(await call('read_file', { path: 'docs/a.txt' })).text, 'first\r\nsecond\r\n');
   assert.equal((await call('edit_block', { path: 'docs/a.txt', oldText: 'missing', newText: 'bad' })).isError, true);
+  const fuzzy = await call('edit_block', { path: 'docs/a.txt', oldText: 'firzt\nsecond', newText: 'bad' });
+  assert.equal(fuzzy.isError, true);
+  assert.match(fuzzy.content[0].text, /Closest text/);
+  assert.equal(fs.readFileSync(path.join(root, 'docs/a.txt'), 'utf8'), 'first\r\nsecond\r\n');
   const { sessionId } = json(await call('start_search', { pattern: 'second', searchType: 'content' }));
   let search;
   for (let i = 0; i < 100; i++) {

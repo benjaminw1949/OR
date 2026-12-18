@@ -9,3 +9,5 @@
 - Original device manager and local approval UI, optional encrypted device identity, durable relay state and redacted chained audit history.
 - SDK-compatible OAuth discovery, consent, PKCE, client registration, access token and refresh lifecycle.
 - Deterministic SDK, document, terminal, desktop, state, OAuth and separate-process TLS tests.
+- Original native macOS application bundle with workspace selection, explicit capability opt-in and an embedded WebKit interface; ad-hoc signing and native smoke mode.
+- Exclusive relay-state lock, bounded upstream-derived fuzzy edit suggestions, access expiry/replay and rate-limit acceptance.

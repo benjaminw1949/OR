@@ -23,6 +23,7 @@ test('relay identity and redacted audit survive restart, device encryption binds
   t.after(() => core.close());
   let relay = createRelay({ ownerToken, stateFile });
   const { port } = await relay.listen();
+  assert.throws(() => createRelay({ ownerToken, stateFile }), /already in use/);
   t.after(() => relay.close());
   const baseUrl = `http://127.0.0.1:${port}`;
   const request = (route, method = 'GET', bearer = ownerToken, body = {}) => new Promise((resolve, reject) => {
@@ -60,5 +61,8 @@ test('relay identity and redacted audit survive restart, device encryption binds
   const content = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
   content.events[0].outcome = 'tampered';
   fs.writeFileSync(stateFile, JSON.stringify(content));
+  assert.throws(() => createRelay({ ownerToken, stateFile }), /already in use/);
+  await relay.close();
   assert.throws(() => createRelay({ ownerToken, stateFile }), /Audit chain verification failed/);
+  assert(!fs.existsSync(`${stateFile}.lock`));
 });

@@ -16,7 +16,8 @@ test('OAuth discovery, owner consent, PKCE, audience binding and token rotation'
   fs.writeFileSync(path.join(root, 'read.txt'), 'OAuth fixture');
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const owner = token();
-  const relay = createRelay({ ownerToken: owner });
+  let clockShift = 0;
+  const relay = createRelay({ ownerToken: owner, now: () => Date.now() + clockShift });
   const { port } = await relay.listen();
   const base = `http://127.0.0.1:${port}`;
   t.after(() => relay.close());
@@ -76,14 +77,17 @@ test('OAuth discovery, owner consent, PKCE, audience binding and token rotation'
   t.after(() => client.close());
   const result = await client.callTool({ name: 'read_file', arguments: { path: 'read.txt' } });
   assert.equal(JSON.parse(result.content[0].text).text, 'OAuth fixture');
+  clockShift += 16 * 60 * 1000;
+  assert.equal((await fetch(resource, { method: 'POST', headers: { Authorization: `Bearer ${credentials.access_token}`, 'Content-Type': 'application/json' }, body: '{}' })).status, 401);
   const refreshed = await exchange({ grant_type: 'refresh_token', refresh_token: credentials.refresh_token, resource });
   assert.equal(refreshed.status, 200, await refreshed.clone().text());
   const rotated = await refreshed.json();
   assert.notEqual(rotated.refresh_token, credentials.refresh_token);
-  assert.equal((await exchange({ grant_type: 'refresh_token', refresh_token: credentials.refresh_token, resource })).status, 400);
   const revoked = await fetch(issuer.revocation_endpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: clientId, token: rotated.access_token }) });
   assert.equal(revoked.status, 200);
   assert.equal((await fetch(resource, { method: 'POST', headers: { Authorization: `Bearer ${rotated.access_token}`, 'Content-Type': 'application/json' }, body: '{}' })).status, 401);
+  assert.equal((await exchange({ grant_type: 'refresh_token', refresh_token: credentials.refresh_token, resource })).status, 400);
+  assert.equal((await exchange({ grant_type: 'refresh_token', refresh_token: rotated.refresh_token, resource })).status, 400);
   await management(`devices/${device.id}/revoke`);
   assert.equal((await exchange({ grant_type: 'refresh_token', refresh_token: rotated.refresh_token, resource })).status, 400);
 });

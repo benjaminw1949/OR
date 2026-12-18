@@ -20,7 +20,7 @@ Reference revision [31b85a4](https://github.com/wonderwhy-er/DesktopCommanderMCP
 | `stop_search` | Cancel scan and retain bounded results | local SDK and direct-core cancellation | Verified bounded scan cancellation |
 | `list_searches` | Enumerate retained handles and status | direct-core search test | Verified basic capability |
 | `get_file_info` | Type, size, modification time | local SDK | Partial: full format-specific metadata open |
-| `edit_block` | Exact bounded replacements with upstream line-ending utility, upstream-style parameter aliases, DOCX XML and XLSX ranges | local SDK and documents | Partial: fuzzy replacement diagnostics open |
+| `edit_block` | Exact bounded replacements with upstream line-ending utility, upstream-style parameter aliases, DOCX XML and XLSX ranges | local SDK and documents | Verified exact edits and bounded fuzzy suggestions; broader upstream edit semantics open |
 | `start_process` | Opt-in macOS contained shell with timeout and background handle | macOS process test | Partial: Linux/Windows containment, PTY, prompt detection and arbitrary shells open |
 | `read_process_output` | Bounded incremental and retained-window output | macOS process test | Partial: full absolute offset/prompt semantics open |
 | `interact_with_process` | Send input to managed process | macOS process test | Verified basic pipe interaction |
@@ -38,7 +38,7 @@ Additional OR tool `edit_spreadsheet` provides a dedicated range API. The origin
 
 | Public workflow or requirement | OR behavior | Evidence/status |
 |---|---|---|
-| Install and start local device | Node CLI `agent` or local `desktop` UI, explicit workspace | separate-process TLS test; native installer pending |
+| Install and start local device | Node CLI `agent` or local `desktop` UI, explicit workspace | separate-process TLS test; macOS native bundle builds and its service/WebKit smoke pass; signed installer pending |
 | Authorize pairing | Owner-minted short-lived single-use code, explicit local connection | remote and desktop tests pass |
 | Account and device identity | Single owner token, per-device credentials and inventory, optional encrypted device state | state and remote tests pass; multi-account/SSO open |
 | Device selection and online/offline | One scoped MCP resource per device, heartbeat and inventory | remote test verifies simultaneous distinct-device routing and cross-device denial |
@@ -49,8 +49,8 @@ Additional OR tool `edit_spreadsheet` provides a dedicated range API. The origin
 | Revoke | Owner dashboard or self-revoke, invalidate authorization | remote/state/desktop tests pass |
 | Approval visibility and boundaries | Explicit startup permissions, local CLI or browser approval for sensitive actions | desktop test approval/denial/replay passes |
 | History and diagnostics | Bounded redacted audit chain, permission/status/connection UI | state tamper test and desktop test pass |
-| Management UX | Original local browser UI and relay dashboard | HTTP and real Chrome browser smoke pass; native app packaging and rich file-preview UX open |
+| Management UX | Original local browser UI and relay dashboard | HTTP, real Chrome and native WebKit smoke pass; notarized distribution and rich file-preview UX open |
 | Standard local MCP clients | SDK stdio discovery and actual tool calls | local test passes; Codex CLI config syntax checked, actual Codex/Claude session pending |
 | Web MCP clients | OAuth-protected Streamable HTTP, no proprietary dependency | local OAuth and TLS contracts pass; ChatGPT/Claude external integration and marketplace approval unverified |
-| macOS, Windows, Linux | macOS interactive terminal and cross-platform Node file/remote code | macOS verified locally; first hosted matrix had restart-fixture failure, rerun pending |
-| Packaging | Locked source and npm archive with shrinkwrap | archive build and extracted locked install verified |
+| macOS, Windows, Linux | macOS interactive terminal and cross-platform Node file/remote code | macOS verified locally; successful hosted matrix on all three OSes, terminal skipped on Windows/Linux |
+| Packaging | Locked source and npm archive with shrinkwrap | archive build and extracted locked install verified; native macOS development bundle smoke passed |

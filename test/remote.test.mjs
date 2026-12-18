@@ -115,3 +115,16 @@ test('authenticated relay, outbound agent and MCP client end to end', async t =>
   assert.match(await ui.text(), /Device management/);
   assert.throws(() => relayUrl('http://example.com'), /HTTPS required/);
 });
+
+test('relay rejects excessive requests and resets the bounded rate window', async t => {
+  const owner = token();
+  let offset = 0;
+  const relay = createRelay({ ownerToken: owner, requestsPerMinute: 4, now: () => 120000 + offset });
+  const { port } = await relay.listen();
+  t.after(() => relay.close());
+  const url = `http://127.0.0.1:${port}/manage/devices`;
+  for (let i = 0; i < 4; i++) assert.equal((await fetch(url, { headers: { Authorization: `Bearer ${token()}` } })).status, 401);
+  assert.equal((await fetch(url, { headers: { Authorization: `Bearer ${owner}` } })).status, 429);
+  offset += 60000;
+  assert.equal((await fetch(url, { headers: { Authorization: `Bearer ${owner}` } })).status, 200);
+});

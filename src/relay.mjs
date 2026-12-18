@@ -7,7 +7,7 @@ import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { Audit } from './audit.mjs';
 import { createMcp, definitions, failure } from './tools.mjs';
-import { readPrivateJson, writePrivateJson } from './state.mjs';
+import { readPrivateJson, writePrivateJson, lockPrivateState } from './state.mjs';
 import { createOAuth } from './oauth.mjs';
 
 const secret = () => randomBytes(32).toString('base64url');
@@ -37,7 +37,7 @@ async function readBody(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
-export function createRelay({ ownerToken, pairingTtl = 120000, jobTimeout = 15000, onlineTtl = 4000, tls, host = '127.0.0.1', port = 0, now = Date.now, stateFile, allowedHosts = [], allowedOrigins = [], publicOrigin } = {}) {
+export function createRelay({ ownerToken, pairingTtl = 120000, jobTimeout = 15000, onlineTtl = 4000, requestsPerMinute = 1200, tls, host = '127.0.0.1', port = 0, now = Date.now, stateFile, allowedHosts = [], allowedOrigins = [], publicOrigin } = {}) {
   if (!/^[A-Za-z0-9_-]{32,128}$/.test(ownerToken ?? '')) throw new Error('Provide a high-entropy OR_OWNER_TOKEN');
   if (!['127.0.0.1', '::1', 'localhost'].includes(host) && !tls) throw new Error('TLS is required off loopback');
   const ownerHash = digest(ownerToken);
@@ -46,20 +46,25 @@ export function createRelay({ ownerToken, pairingTtl = 120000, jobTimeout = 1500
   if (publicOrigin) {
     canonicalOrigin = new URL(publicOrigin);
     if (canonicalOrigin.protocol !== (tls ? 'https:' : 'http:') || canonicalOrigin.pathname !== '/' || canonicalOrigin.search || canonicalOrigin.hash || canonicalOrigin.username || canonicalOrigin.password) throw new Error('Invalid public origin');
-    if (canonicalOrigin.protocol === 'http:' && !['127.0.0.1', 'localhost', '[::1]'].includes(canonicalOrigin.hostname)) throw new Error('OAuth requires HTTPS off loopback');
+    if (canonicalOrigin.protocol === 'http:' && canonicalOrigin.hostname === '[::1]') throw new Error('Use the localhost issuer for IPv6 loopback HTTP');
+    if (canonicalOrigin.protocol === 'http:' && !['127.0.0.1', 'localhost'].includes(canonicalOrigin.hostname)) throw new Error('OAuth requires HTTPS off loopback');
   } else if (!['127.0.0.1', '::1', 'localhost'].includes(host)) throw new Error('Set OR_PUBLIC_ORIGIN for non-loopback binding');
   const pairs = new Map();
   const devices = new Map();
-  const persisted = stateFile ? readPrivateJson(stateFile) : null;
-  const hashString = z.string().regex(/^[a-f0-9]{64}$/);
-  if (persisted) {
-    const state = object({ version: z.literal(1), devices: z.array(object({ id: identifier, name, revoked: z.boolean(), tools: names, agentHash: hashString, clientHash: hashString.nullable() })).max(64), events: z.array(z.unknown()).max(1000) }).parse(persisted);
-    for (const device of state.devices) {
-      if (devices.has(device.id)) throw new Error('Duplicate device identity');
-      devices.set(device.id, { ...device, agentHash: Buffer.from(device.agentHash, 'hex'), clientHash: device.clientHash ? Buffer.from(device.clientHash, 'hex') : null, seen: 0 });
+  const unlockState = stateFile ? lockPrivateState(stateFile) : () => {};
+  let audit;
+  try {
+    const persisted = stateFile ? readPrivateJson(stateFile) : null;
+    const hashString = z.string().regex(/^[a-f0-9]{64}$/);
+    if (persisted) {
+      const state = object({ version: z.literal(1), devices: z.array(object({ id: identifier, name, revoked: z.boolean(), tools: names, agentHash: hashString, clientHash: hashString.nullable() })).max(64), events: z.array(z.unknown()).max(1000) }).parse(persisted);
+      for (const device of state.devices) {
+        if (devices.has(device.id)) throw new Error('Duplicate device identity');
+        devices.set(device.id, { ...device, agentHash: Buffer.from(device.agentHash, 'hex'), clientHash: device.clientHash ? Buffer.from(device.clientHash, 'hex') : null, seen: 0 });
+      }
     }
-  }
-  const audit = new Audit(persisted?.events);
+    audit = new Audit(persisted?.events);
+  } catch (error) { unlockState(); throw error; }
   let unhealthy = false;
   function record(action, outcome, device) {
     audit.record(action, outcome, device);
@@ -105,7 +110,7 @@ export function createRelay({ ownerToken, pairingTtl = 120000, jobTimeout = 1500
     const minute = Math.floor(clock() / 60000);
     const rate = rates.get(clientIp);
     if (!rate || rate.minute !== minute) rates.set(clientIp, { minute, count: 1 });
-    else if (++rate.count > 1200) return json(res, 429, { error: 'Rate limit exceeded' });
+    else if (++rate.count > requestsPerMinute) return json(res, 429, { error: 'Rate limit exceeded' });
     if (rates.size > 1024) for (const [key, entry] of rates) if (entry.minute !== minute) rates.delete(key);
     if (rates.size > 2048) return json(res, 503, { error: 'Rate table full' });
     const authority = req.headers.host;
@@ -240,21 +245,31 @@ export function createRelay({ ownerToken, pairingTtl = 120000, jobTimeout = 1500
       else if (!res.writableEnded) res.end();
     });
   };
-  const server = tls ? https.createServer(tls, onRequest) : http.createServer(onRequest);
+  let server;
+  try { server = tls ? https.createServer(tls, onRequest) : http.createServer(onRequest); }
+  catch (error) { unlockState(); throw error; }
   server.requestTimeout = 30000;
   server.headersTimeout = 10000;
   return {
     server,
     async listen() {
-      await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, host, resolve); });
-      const address = server.address();
-      canonicalOrigin ??= new URL(`${tls ? 'https' : 'http'}://${host.includes(':') ? `[${host}]` : host}:${address.port}`);
-      oauth = createOAuth({ origin: canonicalOrigin.origin, getDevice: id => devices.get(id), authorizeOwner: candidate => matches(candidate, ownerHash), record, clock });
-      return address;
+      try {
+        await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, host, resolve); });
+        const address = server.address();
+        const issuerHost = host === '::1' ? 'localhost' : host;
+        canonicalOrigin ??= new URL(`${tls ? 'https' : 'http'}://${issuerHost}:${address.port}`);
+        oauth = createOAuth({ origin: canonicalOrigin.origin, getDevice: id => devices.get(id), authorizeOwner: candidate => matches(candidate, ownerHash), record, clock });
+        return address;
+      } catch (error) {
+        if (server.listening) await new Promise(resolve => { server.close(resolve); server.closeAllConnections(); });
+        unlockState();
+        throw error;
+      }
     },
     async close() {
       for (const job of jobs.values()) settle(job, failure('Relay stopped'));
-      await new Promise(resolve => { server.close(resolve); server.closeAllConnections(); });
+      try { await new Promise(resolve => { server.close(resolve); server.closeAllConnections(); }); }
+      finally { unlockState(); }
     }
   };
 }

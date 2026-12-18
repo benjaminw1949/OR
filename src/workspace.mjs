@@ -2,11 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { detectLineEnding, normalizeLineEndings } from './vendor/lineEndingHandler.ts';
+import { fuzzySuggestion } from './fuzzy.mjs';
 
 export const MAX_FILE = 1024 * 1024;
 const MAX_ENTRIES = 5000;
 
 export class Workspace {
+  #fuzzyActive = false;
   constructor(root) {
     if (!root) throw new Error('OR_WORKSPACE must designate an existing directory');
     this.root = fs.realpathSync(root);
@@ -84,13 +86,20 @@ export class Workspace {
     }
   }
 
-  edit(name, oldText, newText, expected = 1) {
+  async edit(name, oldText, newText, expected = 1) {
     const content = this.read(name);
     const style = detectLineEnding(content);
     const before = normalizeLineEndings(oldText, style);
     const after = normalizeLineEndings(newText, style);
     if (!before) throw new Error('Empty match denied');
     const parts = content.split(before);
+    if (parts.length === 1 && !this.#fuzzyActive) {
+      this.#fuzzyActive = true;
+      try {
+        const suggestion = await fuzzySuggestion(content, before);
+        if (suggestion?.similarity >= 0.7) throw new Error(`Exact match not found. Closest text (${Math.round(suggestion.similarity * 100)}% similarity): ${JSON.stringify(suggestion.closest)}`);
+      } finally { this.#fuzzyActive = false; }
+    }
     if (parts.length - 1 !== expected) throw new Error('Exact match count differs from expected occurrences');
     this.write(name, parts.join(after), true);
     return { occurrences: expected };

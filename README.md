@@ -27,7 +27,7 @@ Open `http://127.0.0.1:8765` and enter the owner token from your environment. Cr
 OR_RELAY=http://127.0.0.1:8765 OR_WORKSPACE="$PWD/workspace" OR_PAIR_CODE="$PAIR_CODE" npm start -- agent
 ```
 
-The device management page issues a device-scoped client token and MCP endpoint. Use the token as a Bearer credential. Rotating or revoking it immediately prevents new authenticated requests. This prototype uses in-memory state, a single owner credential and a loopback bind by default. Off-loopback binding requires TLS key and certificate configuration. Sensitive remote actions require a local interactive approval and explicit permission at startup.
+The device management page issues a device-scoped client token and MCP endpoint. Use the token as a Bearer credential. Rotating or revoking it immediately prevents new authenticated requests. The relay uses a single owner credential and loopback bind by default, with optional durable state and OAuth client authorization. Off-loopback binding requires TLS key and certificate configuration. Sensitive remote actions require a local interactive approval and explicit permission at startup.
 
 ## Tests
 
@@ -36,3 +36,5 @@ The device management page issues a device-scoped client token and MCP endpoint.
 Supported document operations include DOCX text creation and exact XML editing, XLSX JSON-array creation and cell-range editing (`edit_spreadsheet`), and plain-text PDF creation and extraction. Documents are size-bounded and processed in isolated scratch copies via worker threads. See the status page for remaining format gaps.
 
 For the local device management interface, use `npm start -- desktop` with `OR_DESKTOP_TOKEN` and `OR_WORKSPACE`. The UI presents individual remote action approvals. See [self-hosting](docs/SELF_HOSTING.md), [architecture](docs/ARCHITECTURE.md), [security model](docs/SECURITY_MODEL.md), [parity matrix](PARITY_MATRIX.md), and [release process](docs/RELEASE.md).
+
+On macOS, `npm run package:mac -- --smoke` builds an ad-hoc-signed native OR application bundle using the original local WebKit interface. See [native setup](docs/SELF_HOSTING.md#native-macos-application) for the required installed Node runtime and signing status.

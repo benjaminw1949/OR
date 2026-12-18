@@ -47,3 +47,6 @@ $('#disconnectDevice').addEventListener('click', () => action(() => api('disconn
 $('#revokeDevice').addEventListener('click', () => { if (confirm('Revoke this device from its relay?')) void action(() => api('revoke', {})); });
 $('#allow').addEventListener('click', () => { if (pending) void action(() => api('decision', { requestId: pending.requestId, approve: true })); });
 $('#deny').addEventListener('click', () => { if (pending) void action(() => api('decision', { requestId: pending.requestId, approve: false })); });
+
+// The native wrapper waits for the module's event handlers before unlocking.
+document.documentElement.dataset.orReady = 'true';

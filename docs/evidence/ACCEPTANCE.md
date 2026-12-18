@@ -6,11 +6,11 @@ Synthetic fixture runs on Darwin arm64 with Node 25.9.0 and npm 11.18.0. Ordinar
 
 | Command | Observed outcome |
 |---|---|
-| `npm ci --ignore-scripts` from extracted locked archive (offline cache) | Installed graph successfully; full extracted-package suite also passed 9/9 |
+| `npm ci --ignore-scripts` from extracted locked archive (offline cache) | Installed graph successfully; full final extracted-package suite passed 10/10 |
 | `npm test` | 9 passed, 0 failed, 0 skipped after expanded local and relay tests |
 | `node test/browser-smoke.mjs` | Passed real isolated Chrome UI: owner unlock, pair, device connect, token issue, deny then approve write, revoke |
 | `npm audit --omit=dev` | Zero reported vulnerabilities after dependency remediation |
-| `npm run package` | Built 49-file archive with shrinkwrap, tests, scripts and upstream license; archive contents checked |
+| `npm run package` | Built 56-file archive with shrinkwrap, tests, scripts, native sources and license notices; archive contents checked |
 | SDK stdio `get_config` against extracted package | Passed |
 | Gitleaks 8.30.1 staged scan | No leaks found; checksum-verified scanner |
 
@@ -23,3 +23,8 @@ The local terminal suite includes attempted reads/writes outside the fixture, ne
 - Document processing: `e60f2b078dad00c3a6ec2af2c825a6d8d4aad8ad`.
 - [Desktop and OAuth milestone](https://github.com/benjaminw1949/OR/commit/ae66fa125f3ff5f88061207fddf05daf16044c65).
 - [Initial hosted CI](https://github.com/benjaminw1949/OR/actions/runs/50211934023): failed on all three OSes at the relay restart fixture (`fetch failed`); macOS had 8 passes and 1 failure, Windows/Linux each had 7 passes, 1 failure and 1 macOS-terminal skip. Install and audit steps passed. The fixture used a pooled fetch connection across deliberate shutdown/rebind and was corrected to use unpooled HTTP calls. No failing run is recorded as passing.
+
+- [Corrected hosted CI](https://github.com/benjaminw1949/OR/actions/runs/50213046636) at `4076ea5d2db92f48052c14f88e25186d52752798`: success on macOS (9 passed, 0 failed, 0 skipped), Ubuntu and Windows (8 passed, 0 failed, 1 skipped each). The skipped test is the macOS Seatbelt terminal. All three locked installs, runtime audits and package builds passed.
+- Native macOS package: Swift/AppKit/WebKit executable built, development ad-hoc code-signature verified, packaged loopback service and real WebKit unlock smoke passed. An intermittent WebKit initialization race on re-test was corrected by waiting for the JavaScript module's explicit readiness flag; two repeated bundle UI tests and the regular Chrome smoke passed afterward.
+- Expanded local suite after state locking, OAuth access expiry/replay, rate limiting and fuzzy diagnostics: 10 passed, 0 failed, 0 skipped.
+- Final local native and locked-source archive rebuild succeeded after adding the fuzzy algorithm, Saxes notice and state lock. The final extracted archive passed 10 of 10 tests. GitHub private vulnerability reporting was enabled and verified.

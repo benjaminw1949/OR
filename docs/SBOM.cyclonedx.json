@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:026113e6-f186-47de-8311-ab6cdc2b3ef2",
+  "serialNumber": "urn:uuid:d0ff7585-01f3-4fa5-b4ad-0fcc87c650ca",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-18T02:53:49.351Z",
+    "timestamp": "2026-12-18T03:08:45.963Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -2322,6 +2322,48 @@
         {
           "license": {
             "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fastest-levenshtein@1.0.16",
+      "type": "library",
+      "name": "fastest-levenshtein",
+      "version": "1.0.16",
+      "scope": "required",
+      "author": "Kasper U. Weihe",
+      "description": "Fastest Levenshtein distance implementation in JS.",
+      "purl": "pkg:npm/fastest-levenshtein@1.0.16",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fastest-levenshtein/-/fastest-levenshtein-1.0.16.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/ka-weihe/fastest-levenshtein.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/ka-weihe/fastest-levenshtein#README"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/ka-weihe/fastest-levenshtein/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7919c2b534ed199169402c2126250ebb13d05915d52980e7d1bd8f7877d72fafd98b9dd22c0cc01df5615562b602bc82fd61f4e6419fc611483ef4c5d125d0ce"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
           }
         }
       ]
@@ -6281,11 +6323,12 @@
       "dependsOn": [
         "@modelcontextprotocol/sdk@1.32.2",
         "exceljs@4.4.0",
+        "express@5.3.0",
+        "fastest-levenshtein@1.0.16",
         "pdf-lib@1.17.1",
         "pizzip@3.3.0",
         "unpdf@1.9.1",
-        "zod@4.6.7",
-        "express@5.3.0"
+        "zod@4.6.7"
       ]
     },
     {
@@ -6712,6 +6755,10 @@
     },
     {
       "ref": "fast-uri@3.1.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "fastest-levenshtein@1.0.16",
       "dependsOn": []
     },
     {

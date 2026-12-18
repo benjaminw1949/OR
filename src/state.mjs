@@ -11,9 +11,12 @@ function validateStat(stat) {
 export function readPrivateJson(filename) {
   let fd;
   try {
+    const before = fs.lstatSync(filename);
+    validateStat(before);
     fd = fs.openSync(filename, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0) | (fs.constants.O_NONBLOCK ?? 0));
     const stat = fs.fstatSync(fd);
     validateStat(stat);
+    if (before.dev !== stat.dev || before.ino !== stat.ino) throw new Error('State file changed during open');
     const data = fs.readFileSync(fd);
     if (data.length > MAX_STATE) throw new Error('State file too large');
     return JSON.parse(data.toString('utf8'));
@@ -23,10 +26,36 @@ export function readPrivateJson(filename) {
   } finally { if (fd !== undefined) fs.closeSync(fd); }
 }
 
-export function writePrivateJson(filename, data) {
+function privateTarget(filename) {
   const target = path.resolve(filename);
   const parent = fs.lstatSync(path.dirname(target));
   if (!parent.isDirectory() || (process.platform !== 'win32' && parent.mode & 0o022)) throw new Error('State directory must be private and writable');
+  return target;
+}
+
+export function lockPrivateState(filename) {
+  const lock = `${privateTarget(filename)}.lock`;
+  let fd;
+  try { fd = fs.openSync(lock, 'wx', 0o600); }
+  catch (error) { if (error.code === 'EEXIST') throw new Error('Relay state already in use'); throw error; }
+  try {
+    const identity = fs.fstatSync(fd);
+    fs.writeFileSync(fd, JSON.stringify({ pid: process.pid }));
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      fs.closeSync(fd);
+      try {
+        const current = fs.lstatSync(lock);
+        if (current.dev === identity.dev && current.ino === identity.ino) fs.unlinkSync(lock);
+      } catch (error) { if (error.code !== 'ENOENT') throw error; }
+    };
+  } catch (error) { fs.closeSync(fd); fs.unlinkSync(lock); throw error; }
+}
+
+export function writePrivateJson(filename, data) {
+  const target = privateTarget(filename);
   try { validateStat(fs.lstatSync(target)); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const bytes = Buffer.from(JSON.stringify(data));
   if (bytes.length > MAX_STATE) throw new Error('State exceeds limit');

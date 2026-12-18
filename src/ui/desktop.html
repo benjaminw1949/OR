@@ -1,8 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OR · Local device</title><link rel="stylesheet" href="/ui.css"></head>
-<body><main><header><div class="mark">OR</div><div><h1>Local device</h1><p>Manage this computer's connection and permissions.</p></div></header>
-<section><label for="token">Local access token</label><div class="row"><input id="token" type="password" autocomplete="off"><button id="unlock">Unlock</button></div><p id="message" role="status">Locked</p></section>
-<section id="connection" hidden><div class="section-head"><h2>Connection</h2><span id="status" class="pill"></span></div><label for="relay">Relay origin</label><input id="relay" type="url" placeholder="https://your-relay.example"><label for="device">Device name</label><input id="device" value="OR device" maxlength="80"><label for="pairCode">Pairing code</label><input id="pairCode" type="password" autocomplete="off" placeholder="Single-use code, or leave blank to reconnect"><div class="row actions"><button id="connectDevice">Connect device</button><button id="disconnectDevice" class="secondary">Disconnect</button><button id="revokeDevice" class="secondary">Revoke device</button></div><p id="workspace"></p><p id="permissions"></p></section>
-<section id="approval" hidden><h2>Action approval</h2><p id="action"></p><pre id="parameters"></pre><div class="row"><button id="allow">Approve once</button><button id="deny" class="secondary">Deny</button></div></section>
-<section id="history" hidden><h2>Activity</h2><div id="events"></div></section>
-</main><script type="module" src="/desktop.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OR · Local device</title>
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark">OR</div>
+      <div>
+        <h1>Local device</h1>
+        <p>Manage this computer's connection and permissions.</p>
+      </div>
+    </header>
+    <section>
+      <label for="token">Local access token</label>
+      <div class="row">
+        <input id="token" type="password" autocomplete="off">
+        <button id="unlock">Unlock</button>
+      </div>
+      <p id="message" role="status">Locked</p>
+    </section>
+    <section id="connection" hidden>
+      <div class="section-head">
+        <h2>Connection</h2>
+        <span id="status" class="pill"></span>
+      </div>
+      <label for="relay">Relay origin</label>
+      <input id="relay" type="url" placeholder="https://your-relay.example">
+      <label for="device">Device name</label>
+      <input id="device" value="OR device" maxlength="80">
+      <label for="pairCode">Pairing code</label>
+      <input id="pairCode" type="password" autocomplete="off" placeholder="Single-use code, or leave blank to reconnect">
+      <div class="row actions">
+        <button id="connectDevice">Connect device</button>
+        <button id="disconnectDevice" class="secondary">Disconnect</button>
+        <button id="revokeDevice" class="secondary">Revoke device</button>
+      </div>
+      <p id="workspace"></p>
+      <p id="permissions"></p>
+    </section>
+    <section id="approval" hidden>
+      <h2>Action approval</h2>
+      <p id="action"></p>
+      <pre id="parameters"></pre>
+      <div class="row">
+        <button id="allow">Approve once</button>
+        <button id="deny" class="secondary">Deny</button>
+      </div>
+    </section>
+    <section id="history" hidden>
+      <h2>Activity</h2>
+      <div id="events"></div>
+    </section>
+  </main>
+  <script type="module" src="/desktop.js"></script>
+</body>
+</html>
