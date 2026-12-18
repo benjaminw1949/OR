@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OR · Device management</title><link rel="stylesheet" href="/ui.css"></head>
+<body><main><header><div class="mark">OR</div><div><h1>Device management</h1><p>Connect machines to your own relay.</p></div></header>
+<section class="auth"><label for="owner">Owner access token</label><div class="row"><input id="owner" type="password" autocomplete="off" placeholder="Enter relay token"><button id="connect">Connect</button></div><p id="status" role="status">Disconnected</p></section>
+<section><div class="section-head"><h2>Devices</h2><button id="pair" disabled>Pair device</button></div><div id="pairing" hidden><p>Enter this single-use code on the device during onboarding.</p><input id="code" readonly><p id="expiry"></p></div><div id="devices" class="empty">Connect to view devices.</div></section>
+<section><h2>Activity</h2><div id="activity" class="empty">Recent relay activity appears here.</div></section>
+</main><script type="module" src="/ui.js"></script></body></html>

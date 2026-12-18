@@ -1,4 +1,11 @@
 # Development status
 
-- Upstream revision and license verified. No upstream source imported in the bootstrap commit.
-- Implementation and acceptance tests are pending.
+## Initial runnable slice
+
+- Public upstream MIT license confirmed at the pinned revision. The line-ending utility is imported with whitespace-only cleanup. The upstream package lock and tool inventory were reviewed.
+- Local stdio MCP discovery and calls verified with the official TypeScript SDK client on macOS. File boundaries, exact edits, search, terminal interaction and cancellation were exercised against synthetic fixtures.
+- Independent relay and outbound polling agent verified end to end over loopback HTTP using the official MCP Streamable HTTP client. Single-use and expired pairing, scope, malformed input, reconnect, token rotation and revocation covered.
+- Original browser-based device management surface served by the relay. Browser interaction and native desktop packaging remain pending.
+- Runtime dependency audit reported zero vulnerabilities after upgrading Zod. Native Windows/Linux, public HTTPS deployment, OAuth, document parity, durable identity and audit storage, and independent review remain acceptance gates.
+
+The current work is a development build. No release tag or production deployment has been made.

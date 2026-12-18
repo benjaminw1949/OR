@@ -1,3 +1,34 @@
 # OR
 
 OR is an independent, local-first desktop automation and remote MCP project from ORQANTA. It is in development. See [provenance](docs/PROVENANCE.md) for third-party licensing and [status](docs/STATUS.md) for current verification.
+
+## Quickstart
+
+Install Node.js 22.18 or newer, then install the locked dependencies:
+
+```sh
+npm ci --ignore-scripts
+mkdir -p workspace
+OR_WORKSPACE="$PWD/workspace" npm start
+```
+
+The default server communicates over MCP stdio. A client launches this command and discovers the enabled tools. Set `OR_ALLOW_WRITE=1` for mutating file tools or `OR_ALLOW_TERMINAL=1` for contained macOS terminal tools. The workspace should be a dedicated directory you control.
+
+## Development relay
+
+```sh
+export OR_OWNER_TOKEN="$(node -e 'process.stdout.write(require("node:crypto").randomBytes(32).toString("base64url"))')"
+npm start -- relay
+```
+
+Open `http://127.0.0.1:8765` and enter the owner token from your environment. Create a pairing code and enter it in the agent environment. The agent makes outbound requests to the relay, and the workspace remains on the device.
+
+```sh
+OR_RELAY=http://127.0.0.1:8765 OR_WORKSPACE="$PWD/workspace" OR_PAIR_CODE="$PAIR_CODE" npm start -- agent
+```
+
+The device management page issues a device-scoped client token and MCP endpoint. Use the token as a Bearer credential. Rotating or revoking it immediately prevents new authenticated requests. This prototype uses in-memory state, a single owner credential and a loopback bind by default. Off-loopback binding requires TLS key and certificate configuration. Sensitive remote actions require a local interactive approval and explicit permission at startup.
+
+## Tests
+
+`npm test` runs SDK-based stdio, terminal and loopback remote tests. The terminal test on macOS needs a process environment that allows the operating system's `sandbox-exec` to apply its own deny-by-default profile. See the status document for observed results and limitations.
