@@ -26,6 +26,11 @@ test('DOCX, XLSX and PDF creation, reading, edit and invalid archive denial', as
   assert.equal((await call('edit_spreadsheet', { path: 'table.xlsx', range: 'Sheet1!A1:A1', content: [[1, 2]] })).isError, true);
   assert.equal(value(await call('write_pdf', { path: 'note.pdf', content: 'OR synthetic PDF text' })).written, true);
   assert.match(value(await call('read_file', { path: 'note.pdf' })).pages.join(' '), /OR synthetic PDF text/);
+  assert.equal(value(await call('write_pdf', { path: 'note.pdf', content: [{ type: 'insert', pageIndex: 1, markdown: 'Inserted fixture' }] })).pages, 2);
+  assert.match(value(await call('read_file', { path: 'note.pdf' })).pages[1], /Inserted fixture/);
+  assert.equal(value(await call('write_pdf', { path: 'note.pdf', content: [{ type: 'delete', pageIndexes: [0] }] })).pages, 1);
+  assert.match(value(await call('read_file', { path: 'note.pdf' })).pages[0], /Inserted fixture/);
+  assert.equal((await call('write_pdf', { path: 'note.pdf', content: [{ type: 'insert', pageIndex: 0, sourcePdfPath: '../outside.pdf' }] })).isError, true);
   fs.writeFileSync(path.join(root, 'invalid.xlsx'), 'not a zip');
   assert.equal((await call('read_file', { path: 'invalid.xlsx' })).isError, true);
   assert.equal((await call('write_file', { path: '../escape.docx', content: 'bad' })).isError, true);

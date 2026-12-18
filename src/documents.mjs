@@ -58,12 +58,26 @@ export class Documents {
     try {
       const target = this.workspace.resolve(name, operation === 'write');
       const exists = fs.existsSync(target);
-      if (operation === 'write' && exists && !args.overwrite) throw new Error('File already exists');
+      if (operation === 'write' && exists && !args.overwrite && args.mode !== 'append') throw new Error('File already exists');
       const initial = exists ? this.workspace.readBuffer(name, MAX_DOCUMENT) : null;
       if (!initial && operation !== 'write') throw new Error('Document missing');
       if (initial && extension !== '.pdf') checkZip(initial);
       directory = fs.mkdtempSync(path.join(this.scratch, 'or-document-'));
       const stagingPath = path.join(directory, `document${extension}`);
+      if (operation === 'edit_pdf') {
+        let sourceBytes = 0;
+        const operations = args.operations.map(item => {
+          if (item.type !== 'insert') return item;
+          if (Boolean(item.markdown !== undefined) === Boolean(item.sourcePdfPath)) throw new Error('Provide exactly one insertion source');
+          if (!item.sourcePdfPath) return item;
+          if (path.extname(item.sourcePdfPath).toLowerCase() !== '.pdf') throw new Error('PDF source required');
+          const source = this.workspace.readBuffer(item.sourcePdfPath, MAX_DOCUMENT);
+          sourceBytes += source.length;
+          if (sourceBytes > MAX_DOCUMENT) throw new Error('PDF sources exceed limit');
+          return { type: item.type, pageIndex: item.pageIndex, source };
+        });
+        args = { operations };
+      }
       if (initial) fs.writeFileSync(stagingPath, initial, { flag: 'wx', mode: 0o600 });
       const result = await new Promise((resolve, reject) => {
         const worker = new Worker(new URL('./document-worker.mjs', import.meta.url), {

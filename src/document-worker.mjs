@@ -8,20 +8,42 @@ async function pdf() {
     const document = await getDocumentProxy(new Uint8Array(await fs.readFile(stagingPath)));
     if (document.numPages > 200) throw new Error('PDF page limit exceeded');
     const { text, totalPages } = await extractText(document, { mergePages: false });
-    return { pages: text.slice(args.offset, args.offset + args.length), totalPages };
+    return { pages: args.offset < 0 ? text.slice(args.offset) : text.slice(args.offset, args.offset + args.length), totalPages };
   }
-  if (operation !== 'write') throw new Error('PDF editing is not supported');
   const { PDFDocument, StandardFonts } = await import('pdf-lib');
-  const document = await PDFDocument.create();
-  const font = await document.embedFont(StandardFonts.Helvetica);
-  const lines = args.content.split('\n').flatMap(line => line.match(/.{1,85}/gu) ?? ['']);
-  if (lines.length > 3000) throw new Error('PDF text exceeds page limit');
-  for (let index = 0; index < lines.length; index += 45) {
-    const page = document.addPage([612, 792]);
-    for (const [row, line] of lines.slice(index, index + 45).entries()) page.drawText(line, { x: 40, y: 740 - row * 15, size: 11, font });
+  async function fromText(content) {
+    const document = await PDFDocument.create();
+    const font = await document.embedFont(StandardFonts.Helvetica);
+    const lines = content.split('\n').flatMap(line => line.match(/.{1,85}/gu) ?? ['']);
+    if (lines.length > 3000) throw new Error('PDF text exceeds page limit');
+    for (let index = 0; index < lines.length; index += 45) {
+      const page = document.addPage([612, 792]);
+      for (const [row, line] of lines.slice(index, index + 45).entries()) page.drawText(line, { x: 40, y: 740 - row * 15, size: 11, font });
+    }
+    return document;
+  }
+  if (operation === 'write' && args.mode !== 'append') {
+    const document = await fromText(args.content);
+    await fs.writeFile(stagingPath, await document.save());
+    return { written: true };
+  }
+  if (operation !== 'edit_pdf') throw new Error('Unsupported PDF operation');
+  const document = await PDFDocument.load(await fs.readFile(stagingPath));
+  if (document.getPageCount() > 200) throw new Error('PDF page limit exceeded');
+  for (const item of args.operations) {
+    if (item.type === 'delete') {
+      const indexes = [...new Set(item.pageIndexes)].sort((a, b) => b - a);
+      if (indexes.some(index => index >= document.getPageCount()) || indexes.length >= document.getPageCount()) throw new Error('Invalid page deletion');
+      for (const index of indexes) document.removePage(index);
+    } else {
+      const source = item.source ? await PDFDocument.load(item.source) : await fromText(item.markdown);
+      if (item.pageIndex > document.getPageCount() || document.getPageCount() + source.getPageCount() > 200) throw new Error('Invalid page insertion');
+      const pages = await document.copyPages(source, source.getPageIndices());
+      for (const [offset, page] of pages.entries()) document.insertPage(item.pageIndex + offset, page);
+    }
   }
   await fs.writeFile(stagingPath, await document.save());
-  return { written: true };
+  return { pages: document.getPageCount() };
 }
 
 try {
@@ -30,7 +52,7 @@ try {
   else {
     const handler = extension === '.docx' ? new (await import('./vendor/documents/docx.ts')).DocxFileHandler() : new (await import('./vendor/documents/excel.ts')).ExcelFileHandler();
     if (operation === 'read') result = await handler.read(stagingPath, args);
-    else if (operation === 'write') { await handler.write(stagingPath, args.content, 'rewrite'); result = { written: true }; }
+    else if (operation === 'write') { await handler.write(stagingPath, args.content, args.mode ?? 'rewrite'); result = { written: true }; }
     else {
       result = extension === '.docx'
         ? await handler.editRange(stagingPath, '', { oldStr: args.oldText, newStr: args.newText, expectedReplacements: args.expectedOccurrences })

@@ -1,17 +1,16 @@
 # Development status
 
-## Initial runnable slice
+OR is a runnable development build with verified local and remote workflows and incomplete documented parity. The [parity matrix](../PARITY_MATRIX.md) links features to tests and open gates. No release tag or production deployment has been made.
 
-- Public upstream MIT license confirmed at the pinned revision. The line-ending utility is imported with whitespace-only cleanup. The upstream package lock and tool inventory were reviewed.
-- Local stdio MCP discovery and calls verified with the official TypeScript SDK client on macOS. File boundaries, exact edits, search, terminal interaction and cancellation were exercised against synthetic fixtures.
-- Independent relay and outbound polling agent verified end to end over loopback HTTP using the official MCP Streamable HTTP client. Single-use and expired pairing, scope, malformed input, reconnect, token rotation and revocation covered.
-- Original browser-based device management surface served by the relay. Browser interaction and native desktop packaging remain pending.
-- Runtime dependency audit reported zero vulnerabilities after upgrading Zod. Native Windows/Linux, public HTTPS deployment, OAuth, document parity, durable identity and audit storage, and independent review remain acceptance gates.
+## Observed macOS acceptance
 
-The current work is a development build. No release tag or production deployment has been made.
+- Node 25.9.0, npm 11.18.0, Darwin arm64. `npm test` executed 9 tests: 9 passed, 0 failed, 0 skipped. The SDK stdio contract, filesystem boundaries, document round-trips and PDF page operations, macOS shell interaction and cancellation, remote agent, relay, desktop approval, encrypted state and audit, OAuth, and separate-process TLS are exercised.
+- Separate CLI relay and agent connected over trusted synthetic TLS to a separate SDK client. Untrusted certificate rejection and revocation were exercised.
+- Initially reported dependency vulnerabilities were addressed with patched Zod, UUID, unzipper and glob. The final runtime audit after OAuth integration reported zero vulnerabilities.
+- `npm run package` produced a 39-file source archive with `npm-shrinkwrap.json` and MIT notices. Extracted archive: `npm ci --ignore-scripts --offline`, then a real SDK stdio `get_config` call against the installed package passed.
+- Gitleaks 8.30.1 staged source scan reported no leaks. The private development handoff is ignored and absent from the staged files and package.
+- Full upstream clone and MIT license checked at immutable revision; upstream lockfile and test inventory examined. Upstream full test suite was not run because OR imports selected components and implements independent security and remote boundaries.
 
-## Document slice
+## Open acceptance gates
 
-- Verified DOCX create/read/exact XML edit, XLSX create/read/range edit and plain-text PDF create/extract in isolated fixtures. Invalid archives and out-of-scope writes are denied. Legacy XLS/XLSM, PDF page manipulation, full Markdown/HTML PDF layout and Office-aware content search remain open.
-- `npm audit --omit=dev` detected vulnerabilities during document dependency integration. Patched dependency overrides were applied and the subsequent audit reported zero vulnerabilities.
-- Full macOS suite after the document slice: 5 tests, 5 passed, 0 failed, 0 skipped. No release tag.
+Current protocol migration from SDK 2025-11-25 to 2026-07-28, CIMD, full local tool and schema parity, rich file previews and native installer, OS containment for Linux and Windows, additional adversarial tests, independent security review, actual Codex and third-party web-client sessions, and marketplace/production acceptance remain open. A three-OS CI matrix is configured; observed results will be recorded separately. Browser UI tests currently exercise the local API and served HTML; an actual browser smoke check remains pending.

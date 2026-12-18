@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a reproducible OR issue
+title: '[Bug] '
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction using synthetic data
+      description: Include the OS, Node version, OR commit and commands. Remove tokens, private paths and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

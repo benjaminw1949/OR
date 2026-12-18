@@ -38,10 +38,27 @@ test('real stdio MCP SDK client discovers and invokes local tools', async t => {
   assert.equal(json(await call('read_file', { path: 'docs/a.txt' })).text, 'first\r\nsecond\r\n');
   assert.equal((await call('edit_block', { path: 'docs/a.txt', oldText: 'missing', newText: 'bad' })).isError, true);
   const { sessionId } = json(await call('start_search', { pattern: 'second', searchType: 'content' }));
-  assert.equal(json(await call('get_more_search_results', { sessionId })).results[0].line, 2);
+  let search;
+  for (let i = 0; i < 100; i++) {
+    search = json(await call('get_more_search_results', { sessionId }));
+    if (search.status !== 'running') break;
+    await delay(10);
+  }
+  assert.equal(search.results[0].line, 2);
   assert.equal(json(await call('stop_search', { sessionId })).stopped, true);
   assert.equal(json(await call('move_file', { source: 'docs/a.txt', destination: 'moved.txt' })).moved, true);
   assert.equal(json(await call('get_file_info', { path: 'moved.txt' })).type, 'file');
+  assert.equal(json(await call('write_file', { path: 'moved.txt', content: 'tail', mode: 'append' })).written, true);
+  assert.equal(json(await call('read_file', { path: 'moved.txt', offset: -1 })).text, 'tail');
+  assert.equal(json(await call('edit_block', { file_path: 'moved.txt', old_string: 'tail', new_string: 'last' })).occurrences, 1);
+  assert.equal(json(await call('set_config_value', { key: 'fileReadLineLimit', value: 1 })).updated, true);
+  assert.equal(json(await call('read_file', { path: 'moved.txt' })).text, 'first\r');
+  assert.equal((await call('set_config_value', { key: 'allowedDirectories', value: ['.'] })).isError, true);
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aTnEAAAAASUVORK5CYII=', 'base64');
+  fs.writeFileSync(path.join(root, 'pixel.png'), png);
+  const image = await call('read_file', { path: 'pixel.png' });
+  assert.equal(image.content[0].type, 'image');
+  assert.equal(image.content[0].data, png.toString('base64'));
   for (const path of ['../outside', 'escape', 'hardlink', parent]) assert.equal((await call('read_file', { path })).isError, true);
   assert.equal((await call('write_file', { path: '../outside', content: 'bad', overwrite: true })).isError, true);
   assert.equal((await call('read_file', { path: 123 })).isError, true);

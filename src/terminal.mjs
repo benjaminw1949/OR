@@ -24,12 +24,14 @@ export class Terminal {
       cwd: directory, detached: true, env: { PATH: '/usr/bin:/bin', HOME: this.workspace.root, TMPDIR: this.workspace.root, LANG: 'C' }, stdio: ['pipe', 'pipe', 'pipe']
     });
     const id = randomUUID();
-    const session = { child, output: Buffer.alloc(0), dropped: 0, done: false, exitCode: null, signal: null };
+    const session = { child, output: Buffer.alloc(0), history: Buffer.alloc(0), dropped: 0, done: false, exitCode: null, signal: null };
     this.sessions.set(id, session);
     const append = chunk => {
       const data = Buffer.concat([session.output, chunk]);
       session.dropped += Math.max(0, data.length - CAPACITY);
       session.output = data.subarray(Math.max(0, data.length - CAPACITY));
+      const history = Buffer.concat([session.history, chunk]);
+      session.history = history.subarray(Math.max(0, history.length - CAPACITY));
     };
     child.stdout.on('data', append);
     child.stderr.on('data', append);
@@ -51,13 +53,20 @@ export class Terminal {
     return session;
   }
 
-  read(id) {
+  read(id, offset = 0, length) {
     const session = this.get(id);
-    const output = session.output.toString('utf8');
     const dropped = session.dropped;
-    session.output = Buffer.alloc(0);
-    session.dropped = 0;
-    return { output, dropped, done: session.done, exitCode: session.exitCode, signal: session.signal };
+    let output;
+    if (offset !== 0) {
+      const lines = session.history.toString('utf8').split('\n');
+      output = (offset < 0 ? lines.slice(offset) : lines.slice(offset, offset + (length ?? 200))).join('\n');
+    } else {
+      const lines = session.output.toString('utf8').split('\n');
+      output = lines.slice(0, length ?? lines.length).join('\n');
+      session.output = Buffer.from(lines.slice(length ?? lines.length).join('\n'));
+      session.dropped = 0;
+    }
+    return { output, dropped, retainedWindow: offset !== 0, done: session.done, exitCode: session.exitCode, signal: session.signal };
   }
 
   interact(id, input) {

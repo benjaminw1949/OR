@@ -1,5 +1,5 @@
 import { setTimeout as delay } from 'node:timers/promises';
-import { definitions, failure } from './tools.mjs';
+import { requiresApproval, failure } from './tools.mjs';
 
 export function relayUrl(raw) {
   const url = new URL(raw);
@@ -21,6 +21,10 @@ export async function pairAgent({ baseUrl, code, name, core }) {
   return post(relayUrl(baseUrl), '/agent/pair', null, { code, name, tools: core.names });
 }
 
+export async function revokeAgent({ baseUrl, id, deviceToken }) {
+  return post(relayUrl(baseUrl), `/agent/${id}/revoke`, deviceToken, {});
+}
+
 export async function runAgent({ baseUrl, id, deviceToken, core, signal, pollMs = 250, status = () => {} }) {
   const base = relayUrl(baseUrl);
   if (!/^[a-f0-9-]{36}$/.test(id) || !/^[A-Za-z0-9_-]{32,128}$/.test(deviceToken)) throw new Error('Invalid device identity');
@@ -28,7 +32,7 @@ export async function runAgent({ baseUrl, id, deviceToken, core, signal, pollMs 
   try {
     while (!signal.aborted) {
       try {
-        const { job } = await post(base, `/agent/${id}/poll`, deviceToken, {}, signal);
+        const { job } = await post(base, `/agent/${id}/poll`, deviceToken, { tools: core.names }, signal);
         if (!connected) { connected = true; status('connected'); }
         if (job) {
           const deadline = AbortSignal.any([signal, AbortSignal.timeout(Math.max(0, Math.min(job.remainingMs, 300000)))]);
@@ -39,7 +43,7 @@ export async function runAgent({ baseUrl, id, deviceToken, core, signal, pollMs 
           };
           const result = core.reviewAndCall
             ? await core.reviewAndCall(job.tool, job.args, { signal: deadline, authorize })
-            : definitions[job.tool]?.access === 'read' && await authorize()
+            : !requiresApproval(job.tool) && await authorize()
               ? await core.call(job.tool, job.args)
               : failure('Job unavailable or local approval required');
           if (signal.aborted) break;

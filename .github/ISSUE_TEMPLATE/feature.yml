@@ -1,0 +1,11 @@
+name: Feature request
+description: Propose an OR capability
+title: '[Feature] '
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Desired workflow and acceptance criteria
+      description: Describe the real operation and how to verify it with synthetic data.
+    validations:
+      required: true
