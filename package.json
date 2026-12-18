@@ -11,10 +11,11 @@
     "or": "src/cli.mjs"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test --test-timeout=30000 test/*.test.mjs",
     "start": "node src/cli.mjs",
     "check": "node --check src/cli.mjs",
-    "package": "node scripts/package.mjs"
+    "package": "node scripts/package.mjs",
+    "test:browser": "node test/browser-smoke.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
@@ -35,7 +36,9 @@
     "ROADMAP.md",
     "CHANGELOG.md",
     "SECURITY.md",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "test",
+    "scripts"
   ],
   "overrides": {
     "exceljs": {

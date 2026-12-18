@@ -100,13 +100,16 @@ export class Workspace {
     const entries = [];
     let examined = 0;
     function visit(workspace, directory, remaining) {
-      for (const item of fs.readdirSync(workspace.resolve(directory), { withFileTypes: true })) {
-        if (++examined > MAX_ENTRIES) throw new Error('Directory scan exceeds entry limit');
-        const relative = path.posix.join(directory, item.name);
-        try { workspace.resolve(relative); } catch { continue; }
-        entries.push({ path: relative, type: item.isDirectory() ? 'directory' : 'file' });
-        if (item.isDirectory() && remaining > 1) visit(workspace, relative, remaining - 1);
-      }
+      const handle = fs.opendirSync(workspace.resolve(directory));
+      try {
+        for (let item = handle.readSync(); item; item = handle.readSync()) {
+          if (++examined > MAX_ENTRIES) throw new Error('Directory scan exceeds entry limit');
+          const relative = path.posix.join(directory, item.name);
+          try { workspace.resolve(relative); } catch { continue; }
+          entries.push({ path: relative, type: item.isDirectory() ? 'directory' : 'file' });
+          if (item.isDirectory() && remaining > 1) visit(workspace, relative, remaining - 1);
+        }
+      } finally { handle.closeSync(); }
     }
     visit(this, name, depth);
     return entries;

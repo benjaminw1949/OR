@@ -1,0 +1,25 @@
+# Acceptance evidence
+
+## Local host, 2026-12-18
+
+Synthetic fixture runs on Darwin arm64 with Node 25.9.0 and npm 11.18.0. Ordinary Codex sandbox execution prevents applying an additional macOS Seatbelt profile and binding loopback sockets; the full tests were run in the authorized host process environment. No public listener or external service was involved.
+
+| Command | Observed outcome |
+|---|---|
+| `npm ci --ignore-scripts` from extracted locked archive (offline cache) | Installed graph successfully; full extracted-package suite also passed 9/9 |
+| `npm test` | 9 passed, 0 failed, 0 skipped after expanded local and relay tests |
+| `node test/browser-smoke.mjs` | Passed real isolated Chrome UI: owner unlock, pair, device connect, token issue, deny then approve write, revoke |
+| `npm audit --omit=dev` | Zero reported vulnerabilities after dependency remediation |
+| `npm run package` | Built 49-file archive with shrinkwrap, tests, scripts and upstream license; archive contents checked |
+| SDK stdio `get_config` against extracted package | Passed |
+| Gitleaks 8.30.1 staged scan | No leaks found; checksum-verified scanner |
+
+The local terminal suite includes attempted reads/writes outside the fixture, network denial, interactive input, bounded output, repeated cancellation and a time limit. The remote suite includes separate TLS CLI processes with trusted certificate verification, expired/used/revoked credentials, distinct live devices, offline transition and reconnect, a leased job expiring before authorization, and OAuth discovery, consent, PKCE, audience binding, refresh and revocation. The browser screenshot is kept in the ignored local work area because the UI displays the selected workspace path.
+
+## Public commits and CI
+
+- Bootstrap: `4a4307996770befd756ab73428f5568c3640df25`.
+- Local MCP and loopback relay: `573256c93cd48eb3cd6f4cda7bcc51516012542c`.
+- Document processing: `e60f2b078dad00c3a6ec2af2c825a6d8d4aad8ad`.
+- [Desktop and OAuth milestone](https://github.com/benjaminw1949/OR/commit/ae66fa125f3ff5f88061207fddf05daf16044c65).
+- [Initial hosted CI](https://github.com/benjaminw1949/OR/actions/runs/50211934023): failed on all three OSes at the relay restart fixture (`fetch failed`); macOS had 8 passes and 1 failure, Windows/Linux each had 7 passes, 1 failure and 1 macOS-terminal skip. Install and audit steps passed. The fixture used a pooled fetch connection across deliberate shutdown/rebind and was corrected to use unpooled HTTP calls. No failing run is recorded as passing.

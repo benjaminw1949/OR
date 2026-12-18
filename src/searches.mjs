@@ -26,6 +26,7 @@ export class Searches {
     const matchPath = value => needle.includes('*') || needle.includes('?') ? path.matchesGlob(normalize(path.basename(value)), needle) || path.matchesGlob(normalize(value), needle) : normalize(value).includes(needle);
     try {
       await yieldLoop();
+      if (session.cancelled) return;
       const entries = this.workspace.list(directory, 8);
       for (const entry of entries) {
         if (session.cancelled) break;
@@ -44,6 +45,8 @@ export class Searches {
             content = typeof result.content === 'string' ? result.content : result.pages.join('\n');
           } else content = this.workspace.read(entry.path);
         } catch { continue; }
+        if (session.cancelled) break;
+        if (performance.now() >= deadline) { session.truncated = true; break; }
         bytes += Buffer.byteLength(content);
         for (const [index, line] of content.split(/\r\n|\n|\r/).entries()) {
           if (normalize(line).includes(needle)) session.results.push({ path: entry.path, line: index + 1, text: line.slice(0, 512) });

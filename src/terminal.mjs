@@ -24,7 +24,7 @@ export class Terminal {
       cwd: directory, detached: true, env: { PATH: '/usr/bin:/bin', HOME: this.workspace.root, TMPDIR: this.workspace.root, LANG: 'C' }, stdio: ['pipe', 'pipe', 'pipe']
     });
     const id = randomUUID();
-    const session = { child, output: Buffer.alloc(0), history: Buffer.alloc(0), dropped: 0, done: false, exitCode: null, signal: null };
+    const session = { child, output: Buffer.alloc(0), history: Buffer.alloc(0), dropped: 0, done: false, terminating: false, exitCode: null, signal: null };
     this.sessions.set(id, session);
     const append = chunk => {
       const data = Buffer.concat([session.output, chunk]);
@@ -37,7 +37,9 @@ export class Terminal {
     child.stderr.on('data', append);
     child.stdin.on('error', () => {});
     child.on('error', () => append(Buffer.from('Unable to launch contained process')));
-    const timer = setTimeout(() => this.terminate(id), timeout);
+    const timer = setTimeout(() => {
+      try { this.terminate(id); } catch { append(Buffer.from('Unable to terminate process group')); }
+    }, timeout);
     child.on('close', (code, signal) => {
       clearTimeout(timer);
       session.done = true;
@@ -61,9 +63,17 @@ export class Terminal {
       const lines = session.history.toString('utf8').split('\n');
       output = (offset < 0 ? lines.slice(offset) : lines.slice(offset, offset + (length ?? 200))).join('\n');
     } else {
-      const lines = session.output.toString('utf8').split('\n');
-      output = lines.slice(0, length ?? lines.length).join('\n');
-      session.output = Buffer.from(lines.slice(length ?? lines.length).join('\n'));
+      let end = session.output.length;
+      if (length !== undefined) {
+        let cursor = -1;
+        for (let line = 0; line < length; line++) {
+          cursor = session.output.indexOf(10, cursor + 1);
+          if (cursor < 0) break;
+        }
+        if (cursor >= 0) end = cursor + 1;
+      }
+      output = session.output.subarray(0, end).toString('utf8');
+      session.output = session.output.subarray(end);
       session.dropped = 0;
     }
     return { output, dropped, retainedWindow: offset !== 0, done: session.done, exitCode: session.exitCode, signal: session.signal };
@@ -78,9 +88,12 @@ export class Terminal {
 
   terminate(id) {
     const session = this.get(id);
-    if (!session.done && session.child.pid) {
-      try { process.kill(-session.child.pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
+    if (session.done || session.terminating || !session.child.pid) return;
+    try { process.kill(-session.child.pid, 'SIGKILL'); }
+    catch (error) {
+      if (error.code !== 'ESRCH' && session.child.exitCode === null && session.child.signalCode === null) throw error;
     }
+    session.terminating = true;
   }
 
   list() {

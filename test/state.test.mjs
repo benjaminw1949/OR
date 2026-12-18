@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomBytes } from 'node:crypto';
+import http from 'node:http';
 import { createRelay } from '../src/relay.mjs';
 import { pairAgent } from '../src/agent.mjs';
 import { createCore } from '../src/tools.mjs';
@@ -24,10 +25,16 @@ test('relay identity and redacted audit survive restart, device encryption binds
   const { port } = await relay.listen();
   t.after(() => relay.close());
   const baseUrl = `http://127.0.0.1:${port}`;
-  const request = async (route, method = 'GET', bearer = ownerToken, body = {}) => {
-    const res = await fetch(`${baseUrl}${route}`, { method, headers: { Authorization: `Bearer ${bearer}`, 'Content-Type': 'application/json', Connection: 'close' }, ...(method === 'POST' && { body: JSON.stringify(body) }) });
-    return { status: res.status, body: await res.json() };
-  };
+  const request = (route, method = 'GET', bearer = ownerToken, body = {}) => new Promise((resolve, reject) => {
+    const payload = method === 'POST' ? JSON.stringify(body) : '';
+    const req = http.request(`${baseUrl}${route}`, { method, agent: false, headers: { Authorization: `Bearer ${bearer}`, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) } }, res => {
+      const chunks = [];
+      res.on('data', chunk => chunks.push(chunk));
+      res.on('end', () => resolve({ status: res.statusCode, body: JSON.parse(Buffer.concat(chunks).toString('utf8')) }));
+    });
+    req.on('error', reject);
+    req.end(payload);
+  });
   const { code } = (await request('/manage/pair', 'POST')).body;
   const identity = await pairAgent({ baseUrl, code, name: 'Persistent fixture', core });
   const { clientToken } = (await request(`/manage/devices/${identity.id}/token`, 'POST')).body;

@@ -38,7 +38,10 @@ test('authenticated relay, outbound agent and MCP client end to end', async t =>
   const identity = await pairAgent({ baseUrl, code, name: 'Fixture Mac', core });
   await assert.rejects(pairAgent({ baseUrl, code, name: 'Replay', core }), /401/);
   const secondCode = (await request('/manage/pair', 'POST')).body.code;
-  const second = await pairAgent({ baseUrl, code: secondCode, name: 'Other device', core });
+  const otherRoot = path.join(root, 'other-device'); fs.mkdirSync(otherRoot);
+  fs.writeFileSync(path.join(otherRoot, 'fixture.txt'), 'second device fixture');
+  const otherCore = createCore({ root: otherRoot });
+  const second = await pairAgent({ baseUrl, code: secondCode, name: 'Other device', core: otherCore });
   assert.notEqual(second.id, identity.id);
   assert.equal((await request('/manage/devices')).body.length, 2);
   const controller = new AbortController();
@@ -47,6 +50,15 @@ test('authenticated relay, outbound agent and MCP client end to end', async t =>
   const agent = runAgent({ baseUrl, ...identity, core, signal: controller.signal, pollMs: 15, status: state => { if (state === 'connected') connected(); } });
   t.after(async () => { controller.abort(); await agent; });
   await ready;
+  const secondController = new AbortController();
+  const secondAgent = runAgent({ baseUrl, ...second, core: otherCore, signal: secondController.signal, pollMs: 15 });
+  t.after(async () => { secondController.abort(); await secondAgent; });
+  const secondToken = (await request(`/manage/devices/${second.id}/token`, 'POST')).body.clientToken;
+  const secondClient = new Client({ name: 'OR second device', version: '1.0.0' });
+  await secondClient.connect(new StreamableHTTPClientTransport(new URL(`${baseUrl}/mcp/${second.id}`), { requestInit: { headers: { Authorization: `Bearer ${secondToken}` } } }));
+  t.after(() => secondClient.close());
+  const secondResult = await secondClient.callTool({ name: 'read_file', arguments: { path: 'fixture.txt' } });
+  assert.equal(bodyOf(secondResult).text, 'second device fixture');
   const clientToken = (await request(`/manage/devices/${identity.id}/token`, 'POST')).body.clientToken;
   const client = new Client({ name: 'OR remote contract', version: '1.0.0' });
   const transport = new StreamableHTTPClientTransport(new URL(`${baseUrl}/mcp/${identity.id}`), { requestInit: { headers: { Authorization: `Bearer ${clientToken}` } } });
@@ -78,6 +90,22 @@ test('authenticated relay, outbound agent and MCP client end to end', async t =>
   await reconnect;
   assert.equal((await request(`/mcp/${identity.id}`, 'POST', rotatedToken)).status, 401);
   assert.equal((await request(`/agent/${identity.id}/poll`, 'POST', identity.deviceToken)).status, 401);
+  const secondAfter = await secondClient.callTool({ name: 'read_file', arguments: { path: 'fixture.txt' } });
+  assert.equal(bodyOf(secondAfter).text, 'second device fixture');
+  // Simulate an interruption after a job is assigned and before authorization.
+  const thirdCode = (await request('/manage/pair', 'POST')).body.code;
+  const third = await pairAgent({ baseUrl, code: thirdCode, name: 'Interrupted fixture', core });
+  const thirdToken = (await request(`/manage/devices/${third.id}/token`, 'POST')).body.clientToken;
+  const thirdClient = new Client({ name: 'OR interrupted device', version: '1.0.0' });
+  await thirdClient.connect(new StreamableHTTPClientTransport(new URL(`${baseUrl}/mcp/${third.id}`), { requestInit: { headers: { Authorization: `Bearer ${thirdToken}` } } }));
+  t.after(() => thirdClient.close());
+  const interrupted = thirdClient.callTool({ name: 'read_file', arguments: { path: 'fixture.txt' } });
+  let job;
+  for (let i = 0; i < 50; i++) { job = (await request(`/agent/${third.id}/poll`, 'POST', third.deviceToken, { tools: core.names })).body.job; if (job) break; await delay(10); }
+  assert(job);
+  assert.match((await interrupted).content[0].text, /expired/);
+  assert.equal((await request(`/agent/${third.id}/authorize`, 'POST', third.deviceToken, { jobId: job.id })).status, 409);
+  assert.equal((await request(`/agent/${third.id}/poll`, 'POST', third.deviceToken, { tools: core.names })).body.job, null);
   const activity = (await request('/manage/activity')).body;
   assert(activity.some(event => event.action === 'device_revoked'));
   assert(!JSON.stringify(activity).includes(clientToken));

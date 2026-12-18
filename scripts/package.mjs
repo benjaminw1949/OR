@@ -9,8 +9,9 @@ const staging = fs.mkdtempSync(path.join(root, '.or-local', 'package-build-'));
 try {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   for (const item of [...manifest.files, 'package.json']) fs.cpSync(path.join(root, item), path.join(staging, item), { recursive: true });
-  fs.copyFileSync(path.join(root, 'package-lock.json'), path.join(staging, 'npm-shrinkwrap.json'));
-  fs.writeFileSync(path.join(staging, 'package.json'), JSON.stringify({ ...manifest, files: [...manifest.files, 'npm-shrinkwrap.json'] }, null, 2) + '\n');
+  const lockfile = fs.existsSync(path.join(root, 'package-lock.json')) ? 'package-lock.json' : 'npm-shrinkwrap.json';
+  fs.copyFileSync(path.join(root, lockfile), path.join(staging, 'npm-shrinkwrap.json'));
+  fs.writeFileSync(path.join(staging, 'package.json'), JSON.stringify({ ...manifest, files: [...new Set([...manifest.files, 'npm-shrinkwrap.json'])] }, null, 2) + '\n');
   const npm = process.env.npm_execpath;
   if (!npm) throw new Error('Run using npm run package');
   const packed = spawnSync(process.execPath, [npm, 'pack', '--ignore-scripts', '--json', '--pack-destination', output, '--cache', path.join(root, '.or-local', 'npm-cache')], { cwd: staging, encoding: 'utf8' });
