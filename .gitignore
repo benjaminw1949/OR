@@ -1,0 +1,10 @@
+/OR_DEVELOPMENT_BRIEF.md
+/.or-local/
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
